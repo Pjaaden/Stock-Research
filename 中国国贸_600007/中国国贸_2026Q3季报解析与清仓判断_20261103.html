@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中国国贸 600007 · 2026Q3 季报解析与清仓判断 · 2026.11.03</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap');
+:root{
+  --bg:#f7f5f1;--bg2:#f0ede7;--bg3:#e8e3da;--surface:#fff;
+  --border:#d4cfc7;--border2:#c2bcb2;
+  --text:#1a1816;--muted:#686460;--dim:#9a938c;
+  --gold:#9a7000;--gold-lt:#c49820;--gold-bg:#fdf6e0;
+  --green:#166334;--green-bg:#eaf6ee;
+  --red:#a81c1c;--red-bg:#fdf0f0;
+  --amber:#b06a00;--amber-bg:#fef2e0;
+  --blue:#174d88;--blue-bg:#edf2fb;
+  --teal:#0d6060;--teal-bg:#e6f4f4;
+  --purple:#522878;--purple-bg:#f2ecfa;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:'Noto Sans SC',sans-serif;font-size:12.5px;line-height:1.7}
+.cover{background:var(--surface);border-bottom:3px solid var(--gold);padding:26px 30px 20px;display:flex;justify-content:space-between;align-items:flex-end}
+.c-eye{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--gold);letter-spacing:2.5px;text-transform:uppercase;margin-bottom:4px}
+.c-title{font-family:'Noto Serif SC',serif;font-size:20px;font-weight:700;line-height:1.25;margin-bottom:4px}
+.c-sub{font-size:11px;color:var(--muted);line-height:1.9}
+.c-right{text-align:right;font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:var(--dim);line-height:2}
+.c-date{font-size:13px;font-weight:600;color:var(--gold)}
+.banner{margin:13px 22px;background:var(--gold-bg);border:1px solid var(--gold-lt);border-left:4px solid var(--gold);padding:11px 17px;font-size:12px;line-height:1.85}
+.b-tag{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:4px;font-weight:600}
+.toc{background:var(--bg2);border:1px solid var(--border);margin:12px 22px;padding:12px 16px;display:grid;grid-template-columns:1fr 1fr;gap:4px 20px}
+.toc-t{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;grid-column:1/-1}
+.toc-i{font-size:11px;color:var(--muted);padding:1px 0;display:flex;gap:6px}
+.toc-n{font-family:'IBM Plex Mono',monospace;color:var(--gold);min-width:26px;font-size:10px}
+main{padding:0 22px 32px}
+.sec{background:var(--surface);border:1px solid var(--border);margin-bottom:14px}
+.sec-head{display:flex;align-items:baseline;gap:10px;padding:9px 14px 7px;border-bottom:2px solid var(--border);background:var(--bg2)}
+.sec-num{font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:600;color:var(--gold);letter-spacing:2px;min-width:24px}
+.sec-title{font-family:'Noto Serif SC',serif;font-size:13.5px;font-weight:700;flex:1}
+.sec-note{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--dim);white-space:nowrap}
+.sec-body{padding:14px 16px}
+table{width:100%;border-collapse:collapse;font-size:11.5px;margin-bottom:12px}
+thead tr{background:var(--bg3)}
+th{padding:6px 9px;text-align:left;font-weight:600;font-size:11px;border-bottom:2px solid var(--border2)}
+td{padding:6px 9px;border-bottom:1px solid var(--border);vertical-align:middle}
+.ta-r{text-align:right}
+tr.hl-g td{background:#edf8f2}
+tr.hl-r td{background:#fdf4f4}
+tr.hl-gold td{background:var(--gold-bg)}
+tr.hl-b td{background:var(--blue-bg)}
+tr.hl-a td{background:var(--amber-bg)}
+tr.sub td{background:var(--bg3);font-weight:600;border-top:2px solid var(--border2)}
+tr.grand td{background:#dedad2;font-weight:700;border-top:2px solid var(--border2)}
+.fw6{font-weight:600}.mono{font-family:'IBM Plex Mono',monospace}
+.c-g{color:var(--green)}.c-r{color:var(--red)}.c-a{color:var(--amber)}
+.c-gold{color:var(--gold)}.c-b{color:var(--blue)}.c-m{color:var(--muted)}
+.star{color:var(--gold);font-weight:700}
+.kpi-row{display:grid;gap:9px;margin-bottom:12px}
+.k3{grid-template-columns:repeat(3,1fr)}.k4{grid-template-columns:repeat(4,1fr)}.k5{grid-template-columns:repeat(5,1fr)}.k6{grid-template-columns:repeat(6,1fr)}
+.kpi{background:var(--bg2);border:1px solid var(--border);padding:9px 11px}
+.kpi.gold{border-top:3px solid var(--gold)}.kpi.g{border-top:3px solid var(--green)}
+.kpi.r{border-top:3px solid var(--red)}.kpi.a{border-top:3px solid var(--amber)}
+.kpi.b{border-top:3px solid var(--blue)}.kpi.p{border-top:3px solid var(--purple)}
+.kl{font-size:10px;color:var(--muted);margin-bottom:2px}
+.kv{font-family:'IBM Plex Mono',monospace;font-size:17px;font-weight:600;line-height:1.15}
+.kv.sm{font-size:13px}.ks{font-size:10px;color:var(--dim);margin-top:2px}
+.green-box{background:var(--green-bg);border:1px solid #a8d8ba;border-left:3px solid var(--green);padding:10px 14px;font-size:11.5px;line-height:1.8;margin-bottom:10px}
+.amber-box{background:var(--amber-bg);border:1px solid #e0b060;border-left:3px solid var(--amber);padding:10px 14px;font-size:11.5px;line-height:1.8;margin-bottom:10px}
+.red-box{background:var(--red-bg);border:1px solid #e0a8a8;border-left:3px solid var(--red);padding:10px 14px;font-size:11.5px;line-height:1.8;margin-bottom:10px}
+.blue-box{background:var(--blue-bg);border:1px solid #a8c4e0;border-left:3px solid var(--blue);padding:10px 14px;font-size:11.5px;line-height:1.8;margin-bottom:10px}
+.gold-box{background:var(--gold-bg);border:1px solid var(--gold-lt);border-left:3px solid var(--gold);padding:10px 14px;font-size:11.5px;line-height:1.8;margin-bottom:10px}
+.insight{background:var(--bg3);border:1px solid var(--border2);border-left:4px solid var(--gold);padding:12px 15px;font-size:12px;line-height:1.8;margin-bottom:12px}
+.ins-lbl{font-family:'IBM Plex Mono',monospace;font-size:8.5px;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:5px}
+.note{font-size:10.5px;color:var(--muted);line-height:1.7;margin-top:8px;padding-top:6px;border-top:1px dashed var(--border)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.card{background:var(--bg2);border:1px solid var(--border);padding:11px 13px}
+.card-t{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--dim);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:5px}
+.card-v{font-family:'IBM Plex Mono',monospace;font-size:18px;font-weight:600;line-height:1.2}
+.card-s{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.6}
+.tag{font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:600;letter-spacing:1px;display:inline-block;padding:2px 5px}
+.tg{background:var(--green-bg);color:var(--green)}.tr{background:var(--red-bg);color:var(--red)}
+.ta{background:var(--amber-bg);color:var(--amber)}.tb{background:var(--blue-bg);color:var(--blue)}
+.tn{background:var(--bg3);color:var(--muted)}.tgold{background:var(--gold-bg);color:var(--gold)}
+.tp{background:var(--purple-bg);color:var(--purple)}
+.wf{background:var(--bg2);border:1px solid var(--border);padding:13px 15px;margin-bottom:12px}
+.wf-t{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--dim);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px}
+.wf-r{display:flex;align-items:center;gap:10px;margin-bottom:5px}
+.wf-l{font-size:11px;color:var(--muted);min-width:150px}
+.wf-b{height:18px;display:flex;align-items:center;padding:0 7px;font-size:10px;font-weight:600;font-family:'IBM Plex Mono',monospace;white-space:nowrap}
+.wfp{background:var(--green-bg);color:var(--green);border:1px solid #a8d8ba}
+.wfn{background:var(--red-bg);color:var(--red);border:1px solid #e0a8a8}
+.wfr{background:var(--gold-bg);color:var(--gold);border:1px solid var(--gold-lt)}
+.wf-v{font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:600;min-width:65px;text-align:right}
+.scenario{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:14px}
+.sc{background:var(--surface);padding:14px 16px}
+.sc.opt{border-top:4px solid var(--green)}.sc.base{border-top:4px solid var(--gold)}.sc.pes{border-top:4px solid var(--red)}
+.sc-l{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--dim);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
+.sc-v{font-family:'IBM Plex Mono',monospace;font-size:19px;font-weight:600;line-height:1.1;margin-bottom:4px}
+.sc-s{font-size:10.5px;color:var(--muted);line-height:1.7;margin-top:6px}
+.source{background:var(--bg3);border:1px solid var(--border2);margin:12px 22px 0;padding:10px 14px;font-size:10.5px;color:var(--muted);line-height:1.9}
+footer{margin:8px 22px 0;padding:8px 13px;background:var(--bg3);border:1px solid var(--border);display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--dim)}
+ul{margin:0 0 10px 18px;font-size:11.5px;line-height:1.9}
+li{margin-bottom:3px}
+@media print{body{background:#fff;font-size:11px}main{padding:0 12px}.sec{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div>
+    <div class="c-eye">600007 · A股 · 2026Q3 季报解析 · 持仓决策 · v1</div>
+    <div class="c-title">中国国贸 2026 三季报解析<br>与「是否清仓」的估值判断</div>
+    <div class="c-sub">
+      利润增长全部来自财务费用 · 核心经营已连续三个季度负增长<br>
+      商城靠降租换出租率 · 写字楼量价齐跌未见底<br>
+      净现金 2.32 元/股（剔除押金口径） · 股息率 4.78%
+    </div>
+  </div>
+  <div class="c-right">
+    <div class="c-date">2026年11月3日</div>
+    <div>股价 22.38 元 · 市值 225.4 亿</div>
+    <div>数据：2026Q3 季报（2026-10-31 披露）</div>
+    <div>前次更新：估值分析_260515</div>
+    <div style="color:var(--gold);font-weight:600;margin-top:4px">决策结论：可清仓</div>
+  </div>
+</div>
+
+<div class="banner">
+  <div class="b-tag">▪ 一句话结论</div>
+  <strong>你的三条判断两条半是对的：债务确实还清了（长期借款归零、有息负债仅 0.40 亿），商城确实稳住了（出租率 96.4% 创新高，但租金 −3.1%，是「以价换量」的稳），写字楼的企稳确实还看不到证据。</strong>
+  真正被市场忽略的是：<strong>1–9 月利润 +2.9% 全部由财务费用改善（+0.91 亿）贡献，剔除后核心营业利润 12.00 亿、同比 −4.3%，Q3 单季更是 −8.3%。</strong>
+  估值已从 9 月初的 15.8× 修复到 <strong>18.3× TTM PE / 2.34× PB / 4.78% 股息率</strong>，处于近三年高位。
+  <strong>结论：22.3–22.5 属于「可以清仓」的区间——不是因为贵得离谱，而是因为增长引擎（还债省利息）已经用完，赔率已经不对称。</strong>
+</div>
+
+<div class="toc">
+  <div class="toc-t">▪ 报告目录</div>
+  <div class="toc-i"><span class="toc-n">§01</span>结论与仓位路线图</div>
+  <div class="toc-i"><span class="toc-n">§02</span>Q3 三季报核心数据</div>
+  <div class="toc-i"><span class="toc-n">§03</span>利润质量：0.91 亿利息撑起全部增长</div>
+  <div class="toc-i"><span class="toc-n">§04</span>三业态：商城稳住，写字楼未见底</div>
+  <div class="toc-i"><span class="toc-n">§05</span>债务清零与「真实可支配现金」</div>
+  <div class="toc-i"><span class="toc-n">§06</span>分红 1.2 元需要什么条件</div>
+  <div class="toc-i"><span class="toc-n">§07</span>五个估值口径与合理区间</div>
+  <div class="toc-i"><span class="toc-n">§08</span>谁在买：红利低波 ETF 占流通盘 26%</div>
+  <div class="toc-i"><span class="toc-n">§09</span>清仓判断：三情景与触发价</div>
+  <div class="toc-i"><span class="toc-n">§10</span>跟踪清单与我可能错在哪</div>
+</div>
+
+<main>
+
+<!-- §01 -->
+<div class="sec">
+  <div class="sec-head">
+    <div class="sec-num">§01</div>
+    <div class="sec-title">结论与仓位路线图</div>
+    <div class="sec-note">已减半之后，剩余仓位怎么处理</div>
+  </div>
+  <div class="sec-body">
+    <div class="insight">
+      <div class="ins-lbl">核心判断</div>
+      国贸已经从「深度低估的现金流资产」变成了<strong>「合理定价的类债券」</strong>：4.78% 的股息率对 1.80% 的十年国债仍有约 300bp 利差，但<strong>这份利差对应的是零增长甚至负增长的报表</strong>，且估值分位已在高位。继续持有的预期年化回报约 4–5%，而一旦利率回升或红利 ETF 赎回，回撤空间 10–15%。<strong>赔率不划算。</strong>
+    </div>
+
+    <table>
+      <thead><tr><th style="width:19%">维度</th><th style="width:26%">你的判断</th><th style="width:10%">核验</th><th>数据与说明</th></tr></thead>
+      <tbody>
+        <tr class="hl-g">
+          <td class="fw6">债务还清、财务费用下降</td>
+          <td>最主要的经营向好</td>
+          <td><span class="tag tg">成立</span></td>
+          <td>长期借款 <strong>0</strong>（2025 年末 2.00 亿 → 2026Q1 末仍为 2.00 亿 → 2026H1 末清零）；有息负债仅剩租赁负债 0.36 亿 + 一年内到期 0.03 亿；财务费用 1–9 月 <strong>−0.90 亿</strong>（净收益），去年同期 +0.01 亿，改善 0.91 亿</td>
+        </tr>
+        <tr class="hl-a">
+          <td class="fw6">商业板块收入利润逐渐稳住</td>
+          <td>企稳信号</td>
+          <td><span class="tag ta">部分成立</span></td>
+          <td>商城出租率 96.4%（+0.9pp，创新高），但平均租金 1,267 元（−3.1%）；1–9 月租金收入 8.88 亿；H1 商城收入 6.39 亿、−0.6%。<strong>量升价减，收入端是「走平」不是「增长」</strong></td>
+        </tr>
+        <tr class="hl-r">
+          <td class="fw6">写字楼企稳存疑</td>
+          <td>仍不确定</td>
+          <td><span class="tag tr">成立</span></td>
+          <td>平均租金 <strong>577 元（−5.9%）</strong>、出租率 <strong>90.1%（−2.2pp）</strong>；H1 写字楼收入 6.61 亿、−9.3%，是三业态中降幅最大的；Q3 单季租金收入 2.96 亿，环比继续走低</td>
+        </tr>
+        <tr class="hl-a">
+          <td class="fw6">分红能到 1.2 元</td>
+          <td>乐观预期</td>
+          <td><span class="tag ta">需附加条件</span></td>
+          <td>按 2026E EPS 1.23 测算：派息率 90% → <strong>1.10–1.12 元</strong>；要拿到 1.20 元需派息率 <strong>97.6%</strong>，或像 2023 年那样再发一次特别分红（当年 0.80 常规 + 0.50 特别 = 1.30）</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="gold-box">
+      <strong>仓位路线图（剩余 50% 怎么处理）：</strong><br>
+      ① <strong>22.3–22.5 先卖出剩余的一半</strong>（总仓位回到 25%）——把最贵的这段利润落袋；<br>
+      ② 剩余 25% 设两条硬纪律：<strong>24.0 元再减半 → 26.0 元清仓</strong>；<br>
+      ③ 若你的资金有更好的去处（或不想承担 10–15% 的波动），<strong>现在一次性清完也完全站得住</strong>——本报告不认为 22.4 元是「必须卖在最高点」的位置，但认为它已经<strong>不再是「应该拿着不动」的位置</strong>；<br>
+      ④ 反向条件：若跌破 <strong>19.5 元</strong>（对应 2026E 股息率 5.6%），可重新评估是否回补；若公司宣布派息率提至 100% 或特别分红，则上调目标至 25–27 元并重估。
+    </div>
+
+    <div class="note">口径说明：市值按 22.38 元 × 10.0728 亿股 = 225.4 亿元；TTM 归母净利 = 2025 全年 12.02 亿 − 2025 1–9 月 9.40 亿 + 2026 1–9 月 9.68 亿 = 12.30 亿，TTM EPS 1.221 元。</div>
+  </div>
+</div>
+
+<!-- §02 -->
+<div class="sec">
+  <div class="sec-head">
+    <div class="sec-num">§02</div>
+    <div class="sec-title">Q3 三季报核心数据</div>
+    <div class="sec-note">★ 全部取自 2026 三季报原文</div>
+  </div>
+  <div class="sec-body">
+    <div class="kpi-row k6">
+      <div class="kpi r"><div class="kl">营业收入（1–9）</div><div class="kv c-r sm">26.93亿</div><div class="ks c-r">YoY −4.54%</div></div>
+      <div class="kpi g"><div class="kl">归母净利润（1–9）</div><div class="kv c-g sm">9.68亿</div><div class="ks c-g">YoY +2.90%</div></div>
+      <div class="kpi gold"><div class="kl">基本 EPS</div><div class="kv c-gold">0.96元</div><div class="ks">YoY +2.90%</div></div>
+      <div class="kpi b"><div class="kl">经营现金流</div><div class="kv c-b sm">14.36亿</div><div class="ks c-g">YoY +5.76%</div></div>
+      <div class="kpi a"><div class="kl">加权 ROE</div><div class="kv c-a">10.05%</div><div class="ks">+0.16pp</div></div>
+      <div class="kpi p"><div class="kl">资产负债率</div><div class="kv" style="color:var(--purple)">13.64%</div><div class="ks c-g">几乎零杠杆</div></div>
+    </div>
+
+    <table>
+      <thead><tr><th>项目（亿元）</th><th class="ta-r">2026Q3 单季</th><th class="ta-r">2025Q3 单季</th><th class="ta-r">同比</th><th class="ta-r">2026 1–9 月</th><th class="ta-r">2025 1–9 月</th><th class="ta-r">同比</th></tr></thead>
+      <tbody>
+        <tr><td>营业收入</td><td class="ta-r mono">8.77</td><td class="ta-r mono">9.31</td><td class="ta-r c-r">−5.84%</td><td class="ta-r mono">26.93</td><td class="ta-r mono">28.21</td><td class="ta-r c-r">−4.54%</td></tr>
+        <tr><td>营业成本</td><td class="ta-r mono">3.61</td><td class="ta-r mono">3.90</td><td class="ta-r c-g">−7.53%</td><td class="ta-r mono">10.87</td><td class="ta-r mono">11.53</td><td class="ta-r c-g">−5.75%</td></tr>
+        <tr class="hl-gold"><td class="fw6">毛利</td><td class="ta-r mono fw6">5.16</td><td class="ta-r mono">5.41</td><td class="ta-r c-r">−4.63%</td><td class="ta-r mono fw6">16.06</td><td class="ta-r mono">16.68</td><td class="ta-r c-r">−3.72%</td></tr>
+        <tr><td>税金及附加</td><td class="ta-r mono">0.88</td><td class="ta-r mono">0.85</td><td class="ta-r">+3.6%</td><td class="ta-r mono">2.70</td><td class="ta-r mono">2.70</td><td class="ta-r">−0.3%</td></tr>
+        <tr><td>销售费用</td><td class="ta-r mono">0.19</td><td class="ta-r mono">0.18</td><td class="ta-r">+3.6%</td><td class="ta-r mono">0.55</td><td class="ta-r mono">0.59</td><td class="ta-r c-g">−5.8%</td></tr>
+        <tr><td>管理费用</td><td class="ta-r mono">0.35</td><td class="ta-r mono">0.30</td><td class="ta-r c-r">+16.5%</td><td class="ta-r mono">0.94</td><td class="ta-r mono">0.92</td><td class="ta-r">+2.0%</td></tr>
+        <tr class="hl-g"><td class="fw6">财务费用</td><td class="ta-r mono c-g fw6">−0.69</td><td class="ta-r mono">−0.01</td><td class="ta-r c-g">净收益扩大</td><td class="ta-r mono c-g fw6">−0.90</td><td class="ta-r mono">+0.01</td><td class="ta-r c-g">净收益扩大</td></tr>
+        <tr><td>营业利润</td><td class="ta-r mono">4.46</td><td class="ta-r mono">4.12</td><td class="ta-r c-g">+8.3%</td><td class="ta-r mono">12.90</td><td class="ta-r mono">12.52</td><td class="ta-r c-g">+3.0%</td></tr>
+        <tr><td>利润总额</td><td class="ta-r mono">4.46</td><td class="ta-r mono">4.11</td><td class="ta-r c-g">+8.59%</td><td class="ta-r mono">12.92</td><td class="ta-r mono">12.55</td><td class="ta-r c-g">+2.95%</td></tr>
+        <tr><td>所得税费用</td><td class="ta-r mono">1.12</td><td class="ta-r mono">1.03</td><td class="ta-r">+8.8%</td><td class="ta-r mono">3.24</td><td class="ta-r mono">3.14</td><td class="ta-r">+3.1%</td></tr>
+        <tr class="grand"><td>归母净利润</td><td class="ta-r mono">3.34</td><td class="ta-r mono">3.08</td><td class="ta-r c-g">+8.50%</td><td class="ta-r mono">9.68</td><td class="ta-r mono">9.40</td><td class="ta-r c-g">+2.90%</td></tr>
+      </tbody>
+    </table>
+
+    <div class="amber-box">
+      <strong>三个容易被表面数字掩盖的细节：</strong><br>
+      ① <strong>Q3 管理费用同比 +16.5%、税金 +3.6%、销售费用 +3.6%</strong>——成本端的改善只发生在营业成本（−7.5%，主要是能耗/人工/维修），三费并没有一起降；<br>
+      ② <strong>所得税率 25.05%</strong>，与去年 25.02% 基本一致，没有税收优惠的一次性扰动，利润增长是「干净」的——只是来源不干净（见 §03）；<br>
+      ③ <strong>投资活动现金流 −2.30 亿</strong>（去年同期 −0.50 亿），但购建长期资产只花了 0.30 亿，其余约 2 亿是「其他投资类支出」，三季报未展开，需要在年报里确认去向。
+    </div>
+  </div>
+</div>
+
+<!-- §03 -->
+<div class="sec">
+  <div class="sec-head">
+    <div class="sec-num">§03</div>
+    <div class="sec-title">利润质量：0.91 亿利息，撑起全部增长</div>
+    <div class="sec-note">★ 本报告最重要的一节</div>
+  </div>
+  <div class="sec-body">
+    <div class="insight">
+      <div class="ins-lbl">拆解方法</div>
+      核心营业利润 = 营业利润 + 财务费用（把财务费用加回，剔除「钱生钱」的影响）。<strong>如果核心营业利润在下滑，那么利润增长就只是资本结构优化的会计结果，不是生意变好了。</strong>
+    </div>
+
+    <table>
+      <thead><tr><th>项目（亿元）</th><th class="ta-r">2026 1–9 月</th><th class="ta-r">2025 1–9 月</th><th class="ta-r">变动</th><th class="ta-r">同比</th></tr></thead>
+      <tbody>
+        <tr><td>营业利润</td><td class="ta-r mono">12.90</td><td class="ta-r mono">12.52</td><td class="ta-r c-g">+0.37</td><td class="ta-r c-g">+3.0%</td></tr>
+        <tr class="hl-g"><td>财务费用（负=净收益）</td><td class="ta-r mono">−0.90</td><td class="ta-r mono">+0.01</td><td class="ta-r c-g">+0.91</td><td class="ta-r c-g">—</td></tr>
+        <tr class="grand"><td>核心营业利润（剔除财务）</td><td class="ta-r mono">12.00</td><td class="ta-r mono">12.53</td><td class="ta-r c-r">−0.53</td><td class="ta-r c-r">−4.3%</td></tr>
+        <tr><td></td><td class="ta-r"></td><td class="ta-r"></td><td class="ta-r"></td><td class="ta-r"></td></tr>
+        <tr><td>Q3 单季营业利润</td><td class="ta-r mono">4.46</td><td class="ta-r mono">4.12</td><td class="ta-r c-g">+0.34</td><td class="ta-r c-g">+8.3%</td></tr>
+        <tr class="hl-g"><td>Q3 单季财务费用</td><td class="ta-r mono">−0.69</td><td class="ta-r mono">−0.01</td><td class="ta-r c-g">+0.68</td><td class="ta-r c-g">—</td></tr>
+        <tr class="grand"><td>Q3 单季核心营业利润</td><td class="ta-r mono">3.76</td><td class="ta-r mono">4.10</td><td class="ta-r c-r">−0.34</td><td class="ta-r c-r">−8.3%</td></tr>
+      </tbody>
+    </table>
+
+    <div class="wf">
+      <div class="wf-t">▪ 2026 1–9 月营业利润变动归因（亿元）</div>
+      <div class="wf-r"><div class="wf-l">营业收入下滑</div><div class="wf-b wfn" style="width:100%">−1.28</div><div class="wf-v c-r">−1.28</div></div>
+      <div class="wf-r"><div class="wf-l">营业成本下降</div><div class="wf-b wfp" style="width:52%">+0.66</div><div class="wf-v c-g">+0.66</div></div>
+      <div class="wf-r"><div class="wf-l">税金及附加</div><div class="wf-b wfp" style="width:1%">+0.01</div><div class="wf-v c-g">+0.01</div></div>
+      <div class="wf-r"><div class="wf-l">销售费用</div><div class="wf-b wfp" style="width:3%">+0.03</div><div class="wf-v c-g">+0.03</div></div>
+      <div class="wf-r"><div class="wf-l">管理费用</div><div class="wf-b wfn" style="width:2%">−0.02</div><div class="wf-v c-r">−0.02</div></div>
+      <div class="wf-r"><div class="wf-l">财务费用改善</div><div class="wf-b wfp" style="width:71%">+0.91</div><div class="wf-v c-g">+0.91</div></div>
+      <div class="wf-r"><div class="wf-l">其他（投资收益/减值等）</div><div class="wf-b wfp" style="width:5%">+0.06</div><div class="wf-v c-g">+0.06</div></div>
+    </div>
+
+    <div class="red-box">
+      <strong>结论：利润增长的 100% 来自财务费用，核心经营已经连续三个季度负增长。</strong>2026Q1 核心营业利润同比 −3.2%、Q2 −1.5%、Q3 −8.3%（按累计口径倒算）。这不是「经营企稳后利润回升」，而是<strong>「主业在退、财务在补」</strong>。财务费用这条腿在 2027 年会彻底走平，因为已经无债可还。
+    </div>
+
+    <div class="amber-box">
+      <strong>一个需要确认的疑点：利息收入 1–9 月 0.96 亿，同比 +356%。</strong>对应平均现金 33–35 亿，年化收益率约 3.8%，明显高于活期与一般通知存款。可能的解释是大额存单/结构性存款的期限错配计息，或含一次性利息确认。<strong>如果其中有一次性因素，2027 年的财务收益会低于市场线性外推的水平</strong>——这是当前估值里最容易被高估的一块「经常性利润」。
+    </div>
+  </div>
+</div>
+
+<!-- §04 -->
+<div class="sec">
+  <div class="sec-head">
+    <div class="sec-num">§04</div>
+    <div class="sec-title">三业态：商城稳住，写字楼未见底</div>
+    <div class="sec-note">★ 三季报「房地产出租情况」原文口径</div>
+  </div>
+  <div class="sec-body">
+    <table>
+      <thead><tr><th>业态</th><th class="ta-r">1–9 月租金收入</th><th class="ta-r">平均租金（元/㎡/月）</th><th class="ta-r">上年同期</th><th class="ta-r">租金同比</th><th class="ta-r">平均出租率</th><th class="ta-r">上年同期</th><th class="ta-r">出租率变动</th></tr></thead>
+      <tbody>
+        <tr class="hl-r"><td class="fw6">写字楼</td><td class="ta-r mono">9.57 亿</td><td class="ta-r mono">577</td><td class="ta-r mono">613</td><td class="ta-r c-r fw6">−5.9%</td><td class="ta-r mono">90.1%</td><td class="ta-r mono">92.3%</td><td class="ta-r c-r">−2.2pp</td></tr>
+        <tr class="hl-g"><td class="fw6">商城</td><td class="ta-r mono">8.88 亿</td><td class="ta-r mono">1,267</td><td class="ta-r mono">1,308</td><td class="ta-r c-r">−3.1%</td><td class="ta-r mono fw6">96.4%</td><td class="ta-r mono">95.5%</td><td class="ta-r c-g">+0.9pp</td></tr>
+        <tr class="hl-a"><td class="fw6">公寓</td><td class="ta-r mono">1.37 亿</td><td class="ta-r mono">356</td><td class="ta-r mono">363</td><td class="ta-r c-r">−1.9%</td><td class="ta-r mono">89.0%</td><td class="ta-r mono">90.4%</td><td class="ta-r c-r">−1.4pp</td></tr>
+      </tbody>
+    </table>
+    <div class="note">期末可出租面积：写字楼 204,659 ㎡、商城 80,132 ㎡、公寓 46,951 ㎡；平均租金含租金与物业管理费。三季报不披露分业态净利润。</div>
+
+    <div class="grid2">
+      <div class="card">
+        <div class="card-t">▪ 写字楼 · 压力最大</div>
+        <div class="card-v c-r">−9.3%</div>
+        <div class="card-s">H1 写字楼收入 6.61 亿（同比 −9.3%），Q3 单季约 2.96 亿。租金 −5.9%、出租率 −2.2pp，<strong>量价齐跌</strong>，且 Q3 是三业态中唯一收入继续下台阶的板块。北京 CBD 甲级写字楼新增供应与搬迁整合仍在消化，2027 年到期租约的续租价差大概率仍为负。</div>
+      </div>
+      <div class="card">
+        <div class="card-t">▪ 商城 · 稳，但不增长</div>
+        <div class="card-v c-a">−0.6%</div>
+        <div class="card-s">H1 商城收入 6.39 亿（−0.6%），Q3 单季约 2.49 亿。出租率 96.4% 创新高，说明<strong>位置与客流没问题</strong>；但平均租金下调 3.1%，是典型的<strong>「以价换量」</strong>——用降租换满租，保住出租率、牺牲单价。这解释了为什么"感觉稳住了"但收入端走平。</div>
+      </div>
+    </div>
+
+    <div class="blue-box">
+      <strong>对「商业板块收入利润逐渐稳住」的校准：</strong>定性成立、定量有限。商城出租率在 95–96% 已经接近物理上限，靠提出租率带来的增量基本用完；未来收入的唯一变量是<strong>租金单价能否止跌</strong>。在零售租金整体承压的环境下，我倾向于把商城视为「零增长、高稳定」的现金流，而不是「即将修复」的板块。<strong>公寓（89.0%、−1.4pp）与酒店（H1 基本零增长）也不提供增量。</strong>
+    </div>
+  </div>
+</div>
+
+<!-- §05 -->
+<div class="sec">
+  <div class="sec-head">
+    <div class="sec-num">§05</div>
+    <div class="sec-title">债务清零与「真实可支配现金」</div>
+    <div class="sec-note">★ 区分账面净现金与可支配净现金</div>
+  </div>
+  <div class="sec-body">
+    <div class="kpi-row k5">
+      <div class="kpi g"><div class="kl">长期借款</div><div class="kv c-g">0</div><div class="ks">2025末 2.00 亿 → Q3 归零</div></div>
+      <div class="kpi g"><div class="kl">货币资金</div><div class="kv c-g sm">32.71亿</div><div class="ks">每股 3.25 元</div></div>
+      <div class="kpi a"><div class="kl">其他应付款</div><div class="kv c-a sm">9.78亿</div><div class="ks c-a">约 9 亿为租户押金</div></div>
+      <div class="kpi gold"><div class="kl">可支配净现金</div><div class="kv c-gold sm">≈23.3亿</div><div class="ks">每股 ≈2.32 元</div></div>
+      <div class="kpi b"><div class="kl">资产负债率</div><div class="kv c-b">13.64%</div><div class="ks">负债合计 15.23 亿</div></div>
+    </div>
+
+    <table>
+      <thead><tr><th>项目</th><th class="ta-r">2025 年报</th><th class="ta-r">2026Q3</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>长期借款</td><td class="ta-r mono">2.00 亿</td><td class="ta-r mono c-g">0</td><td>2026 年内偿还 2 亿，债务清零</td></tr>
+        <tr><td>一年内到期非流动负债</td><td class="ta-r mono">0.04 亿</td><td class="ta-r mono">0.03 亿</td><td>—</td></tr>
+        <tr><td>租赁负债</td><td class="ta-r mono">0.38 亿</td><td class="ta-r mono">0.36 亿</td><td>租赁准则下的类有息负债</td></tr>
+        <tr><td>有息负债合计</td><td class="ta-r mono">2.42 亿</td><td class="ta-r mono c-g">0.40 亿</td><td>派生计算</td></tr>
+        <tr class="hl-gold"><td>账面净现金</td><td class="ta-r mono">32.43 亿</td><td class="ta-r mono">32.32 亿</td><td>货币资金 − 有息负债（每股 3.21 元）</td></tr>
+        <tr class="hl-a"><td>剔除租户押金后可支配净现金</td><td class="ta-r mono">23.43 亿</td><td class="ta-r mono">23.32 亿</td><td>押金须随时可退，不构成可自由支配现金（每股 2.32 元）</td></tr>
+        <tr><td>财务费用（年度/累计）</td><td class="ta-r mono c-g">−0.08 亿</td><td class="ta-r mono c-g">−0.90 亿</td><td>2024 年还是 +0.11 亿净支出</td></tr>
+        <tr><td>其中：利息收入</td><td class="ta-r mono">0.34 亿</td><td class="ta-r mono c-g">0.96 亿</td><td>同比 +356%，需确认可持续性</td></tr>
+      </tbody>
+    </table>
+
+    <div class="gold-box">
+      <strong>你的「债务还清」判断完全正确，但要意识到它是一次性的：</strong>财务费用从 2024 年的 +0.11 亿支出，变成 2026 年 1–9 月的 −0.90 亿净收益，两年合计改善了约 <strong>1.3 亿税前利润（≈1.0 亿税后，占 2026 年利润的 8%）</strong>。2027 年起没有债可还，这条腿<strong>归零</strong>；剩下的只有「现金继续累积带来的利息增量」——按每年净增现金约 3 亿、收益率 3% 计算，一年只多 900 万，<strong>不足 1%</strong>。<br>
+      <strong>换句话说：过去两年最好用的增长故事，已经讲完了。</strong>
+    </div>
+
+    <div class="note">数据来源：2026 三季报、2025 年报（东方财富 F10 结构化口径，已与季报原文关键数核对）。押金拆分沿用 2026-05-15 报告的口径（其他应付款约 9 亿为租户押金），年报披露明细后需复核。</div>
+  </div>
+</div>
+
+<!-- §06 -->
+<div class="sec">
+  <div class="sec-head">
+    <div class="sec-num">§06</div>
+    <div class="sec-title">分红 1.2 元需要什么条件</div>
+    <div class="sec-note">★ 你的乐观预期，值不值得等</div>
+  </div>
+  <div class="sec-body">
+    <table>
+      <thead><tr><th>年度</th><th class="ta-r">EPS</th><th class="ta-r">每股分红</th><th class="ta-r">派息率</th><th>备注</th></tr></thead>
+      <tbody>
+        <tr><td>2022</td><td class="ta-r mono">—</td><td class="ta-r mono">0.70</td><td class="ta-r mono">63.2%</td><td>常规分红</td></tr>
+        <tr class="hl-a"><td>2023</td><td class="ta-r mono">1.25</td><td class="ta-r mono">1.30</td><td class="ta-r mono fw6">104%</td><td>0.80 常规 + <strong>0.50 特别分红</strong></td></tr>
+        <tr><td>2024</td><td class="ta-r mono">1.25</td><td class="ta-r mono">1.10</td><td class="ta-r mono">88%</td><td>—</td></tr>
+        <tr><td>2025</td><td class="ta-r mono">1.19</td><td class="ta-r mono">1.07</td><td class="ta-r mono">89.6%</td><td>2026-06-26 除权，合计派现 10.78 亿</td></tr>
+        <tr class="hl-gold"><td>2026E</td><td class="ta-r mono">1.22–1.24</td><td class="ta-r mono fw6">1.10–1.12（基准）</td><td class="ta-r mono">≈90%</td><td>2027 年 4 月年报披露，6 月除权</td></tr>
+      </tbody>
+    </table>
+
+    <div class="grid2">
+      <div class="card">
+        <div class="card-t">▪ 要拿到 1.20 元，需要</div>
+        <div class="card-v c-a">97.6%</div>
+        <div class="card-s">按 2026E EPS 1.23 计算的派息率。<strong>或者</strong>像 2023 年那样除常规分红之外再发一次特别分红（当年特别分红 0.50 元，直接把派息率从 64% 拉到 104%）。公司账上有 23 亿可支配现金、零有息负债、每年自由现金流约 14 亿，<strong>能力没问题，问题在意愿</strong>。</div>
+      </div>
+      <div class="card">
+        <div class="card-t">▪ 基准判断</div>
+        <div class="card-v c-gold">1.10–1.12</div>
+        <div class="card-s">2024–2025 连续两年派息率稳定在 88–90%，且 2026 年半年报明确<strong>「不分配不转增」</strong>，说明公司没有走「中期+年度」双次分配的路径。在没有新三年回报规划上调承诺的情况下（现行规划只承诺<strong>不低于当年可供分配利润的 50%</strong>），<strong>1.2 元属于「需要运气」的乐观情形，不是基准</strong>。</div>
+      </div>
+    </div>
+
+    <div class="insight">
+      <div class="ins-lbl">对预期的修正</div>
+      把 1.2 元当作基准，会让你的持有收益率被高估约 8%（按 22.38 元计算，1.20 元对应 5.36%，1.12 元对应 5.00%）。<strong>更重要的是：即使真的派到 1.20 元，现价的股息率也只有 5.36%，并不足以补偿「零增长 + 估值高位」的风险。</strong>换句话说，<strong>1.2 元这个预期即使兑现，也不构成继续重仓的理由。</strong>
+    </div>
+  </div>
+</div>
+
+<!-- §07 -->
+<div class="sec">
+  <div class="sec-head">
+    <div class="sec-num">§07</div>
+    <div class="sec-title">五个估值口径与合理区间</div>
+    <div class="sec-note">★ 22.38 元对应的定价</div>
+  </div>
+  <div class="sec-body">
+    <div class="kpi-row k5">
+      <div class="kpi r"><div class="kl">PE（TTM）</div><div class="kv c-r">18.3×</div><div class="ks c-r">9 月初约 15.8×</div></div>
+      <div class="kpi a"><div class="kl">PB</div><div class="kv c-a">2.34×</div><div class="ks">BPS 9.57 元</div></div>
+      <div class="kpi gold"><div class="kl">股息率（2025 分红）</div><div class="kv c-gold">4.78%</div><div class="ks">2026E 约 5.00%</div></div>
+      <div class="kpi b"><div class="kl">扣除现金后 PE</div><div class="kv c-b">16.5×</div><div class="ks">剔除 2.32 元/股净现金</div></div>
+      <div class="kpi p"><div class="kl">十年国债收益率</div><div class="kv" style="color:var(--purple)">1.80%</div><div class="ks">股息利差 ≈300bp</div></div>
+    </div>
+
+    <table>
+      <thead><tr><th>口径</th><th class="ta-r">计算</th><th class="ta-r">隐含价值</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>PE 法（15×）</td><td class="ta-r mono">1.23 × 15 + 2.32</td><td class="ta-r mono fw6">20.8 元</td><td>2024–2025 年常态估值区间 12–16×</td></tr>
+        <tr><td>PE 法（18×）</td><td class="ta-r mono">1.23 × 18 + 2.32</td><td class="ta-r mono">24.5 元</td><td>当前市场愿意给的「类债券溢价」</td></tr>
+        <tr><td>股息率法（5.0%）</td><td class="ta-r mono">1.12 ÷ 5.0%</td><td class="ta-r mono fw6">22.4 元</td><td>当前价正好落在这里</td></tr>
+        <tr><td>股息率法（5.5%）</td><td class="ta-r mono">1.12 ÷ 5.5%</td><td class="ta-r mono">20.4 元</td><td>利率上行 50bp 的情形</td></tr>
+        <tr class="hl-gold"><td>DDM（g=1%，r=6.5%）</td><td class="ta-r mono">1.12 × 1.01 ÷ 5.5%</td><td class="ta-r mono fw6">20.6 元</td><td>零增长资产的标准定价</td></tr>
+        <tr><td>资产法（NAV）</td><td class="ta-r mono">投资性房地产重估</td><td class="ta-r mono">25–32 元</td><td>55.25 亿账面值（成本模式）对应 62 万㎡ CBD 物业，重估空间巨大；但 80.65% 国有控股、无变现路径，<strong>历史上从未成为定价锚</strong></td></tr>
+      </tbody>
+    </table>
+
+    <div class="insight">
+      <div class="ins-lbl">交叉验证后的合理区间</div>
+      <strong>20.0–22.5 元，中枢 21.3 元。</strong>现价 22.38 元处于区间上沿，较中枢高约 5%。<br>
+      支撑上沿的三个理由：① 4.78% 股息率对 1.80% 国债仍有 300bp 利差；② 账面净现金 3.21 元/股、零杠杆，下探空间被现金流锁住；③ 红利低波 ETF 的被动买盘仍在（见 §08）。<br>
+      <strong>但上沿之上需要新的燃料</strong>——要么派息率提到 100%（→ 25–27 元），要么国债收益率再下一台阶（→ 24–25 元）。这两件事都不由公司决定。
+    </div>
+
+    <div class="red-box">
+      <strong>最容易被忽略的反向风险：估值分位的抬升速度快于基本面。</strong>2026 年 9 月 3 日收盘 18.80 元（对应约 15.8× TTM PE），两个月内上涨 19% 至 22.38 元。同期：收入增速从 −4.5% 继续走弱到 Q3 的 −5.8%，写字楼租金跌幅从 −4% 扩大到 −5.9%。<strong>这是典型的「分母（利率）驱动」而非「分子（盈利）驱动」的上涨</strong>——一旦利率或风险偏好反转，回吐会同样迅速。
+    </div>
+  </div>
+</div>
+
+<!-- §08 -->
+<div class="sec">
+  <div class="sec-head">
+    <div class="sec-num">§08</div>
+    <div class="sec-title">谁在买：红利低波 ETF 占流通盘 26%</div>
+    <div class="sec-note">★ 这轮上涨的边际买盘，也是回撤的来源</div>
+  </div>
+  <div class="sec-body">
+    <table>
+      <thead><tr><th>股东（2026-09-30）</th><th class="ta-r">持股比例</th><th class="ta-r">占总股本</th><th>性质</th></tr></thead>
+      <tbody>
+        <tr><td>中国国际贸易中心有限公司</td><td class="ta-r mono">80.65%</td><td class="ta-r mono">80.65%</td><td>控股股东（国有）</td></tr>
+        <tr class="hl-gold"><td>华泰柏瑞中证红利低波动 ETF</td><td class="ta-r mono">3.32%</td><td class="ta-r mono">3.32%</td><td>被动指数</td></tr>
+        <tr class="hl-gold"><td>易方达中证红利低波动 ETF</td><td class="ta-r mono">1.29%</td><td class="ta-r mono">1.29%</td><td>被动指数</td></tr>
+        <tr class="hl-gold"><td>创金合信中证红利低波动指数</td><td class="ta-r mono">0.38%</td><td class="ta-r mono">0.38%</td><td>被动指数</td></tr>
+        <tr class="sub"><td>红利低波类合计</td><td class="ta-r mono">4.99%</td><td class="ta-r mono">4.99%</td><td>≈ 自由流通盘的 <strong>25.8%</strong></td></tr>
+        <tr><td>顾国绵 / 顾青</td><td class="ta-r mono">1.52% / 1.20%</td><td class="ta-r mono">2.72%</td><td>个人大额持有</td></tr>
+        <tr><td>香港中央结算（北向）</td><td class="ta-r mono">1.01%</td><td class="ta-r mono">1.01%</td><td>—</td></tr>
+        <tr><td>股东户数</td><td class="ta-r mono">13,729 户</td><td class="ta-r mono">—</td><td>筹码高度集中</td></tr>
+      </tbody>
+    </table>
+
+    <div class="amber-box">
+      <strong>自由流通盘只有 19.35%（1.95 亿股），而红利低波类基金已经拿走其中的约 26%。</strong>这意味着两件事：<br>
+      ① <strong>上涨时弹性大</strong>：少量被动资金流入就能推动价格，这也是从 18.8 元涨到 22.4 元的主要原因；<br>
+      ② <strong>下跌时流动性薄</strong>：一旦红利风格切换或 ETF 出现净赎回，同样少量的卖盘就能打出很大的跌幅。<strong>这类「被动资金抱团 + 极低流通盘」的结构，是当前最需要警惕的非基本面风险。</strong>
+    </div>
+  </div>
+</div>
+
+<!-- §09 -->
+<div class="sec">
+  <div class="sec-head">
+    <div class="sec-num">§09</div>
+    <div class="sec-title">清仓判断：三情景与触发价</div>
+    <div class="sec-note">★ 12 个月视角</div>
+  </div>
+  <div class="sec-body">
+    <div class="scenario">
+      <div class="sc opt">
+        <div class="sc-l">乐观 · 概率 20%</div>
+        <div class="sc-v c-g">27.5 元</div>
+        <div class="sc-s">派息率提至 100% 或再发特别分红（DPS 1.24），同时国债收益率维持 1.8% 以下，市场给 4.5% 股息率定价。对应 PE 22×。<strong>需要公司主动动作 + 利率配合，不由基本面决定。</strong></div>
+      </div>
+      <div class="sc base">
+        <div class="sc-l">基准 · 概率 50%</div>
+        <div class="sc-v c-gold">22.0 元</div>
+        <div class="sc-s">DPS 1.12、派息率 90%，市场维持 5.0–5.1% 股息率。2027 年 EPS 持平至 −3%（财务费用改善归零、收入继续 −3~5%）。<strong>一年总回报 ≈ 股息 5% + 股价 −2% ≈ 3%。</strong></div>
+      </div>
+      <div class="sc pes">
+        <div class="sc-l">悲观 · 概率 30%</div>
+        <div class="sc-v c-r">18.7 元</div>
+        <div class="sc-s">写字楼出租率跌破 88%、租金跌破 550，2027 年 EPS 降至 1.15、DPS 1.03；同时国债收益率回升或红利 ETF 净赎回（占流通盘 26%），市场要求 5.5% 股息率。<strong>股价 −16%，加股息仍亏约 12%。</strong></div>
+      </div>
+    </div>
+
+    <table>
+      <thead><tr><th>决策维度</th><th>现在的读数</th><th>判断</th></tr></thead>
+      <tbody>
+        <tr><td>估值分位</td><td>18.3× PE / 2.34× PB，处近三年高位；9 月初 15.8×</td><td><span class="tag ta">偏贵</span></td></tr>
+        <tr><td>盈利趋势</td><td>核心营业利润 −4.3%；2027 年财务费用改善归零</td><td><span class="tag tr">向下</span></td></tr>
+        <tr><td>股息吸引力</td><td>4.78%（2026E 5.00%），对国债 +300bp</td><td><span class="tag tg">尚可</span></td></tr>
+        <tr><td>资产安全垫</td><td>零杠杆、可支配净现金 23.3 亿、CBD 核心物业按成本计量</td><td><span class="tag tg">很强</span></td></tr>
+        <tr><td>资金结构</td><td>红利 ETF 占自由流通盘 26%，被动资金主导定价</td><td><span class="tag ta">脆弱</span></td></tr>
+        <tr class="hl-gold"><td class="fw6">综合赔率</td><td class="fw6">上行 +23%（20% 概率）／下行 −16%（30% 概率）／基准持平</td><td><span class="tag tr fw6">不划算</span></td></tr>
+      </tbody>
+    </table>
+
+    <div class="green-box">
+      <strong>最终结论：当前估值「适合清仓」，建议执行。</strong><br>
+      · 这不是说国贸是差公司——恰恰相反，它是 A 股少见的<strong>零负债、真现金流、核心地段、上市以来连续分红</strong>的资产；<br>
+      · 但<strong>「好公司」和「好价格」是两件事</strong>。22.38 元已经把「债务还清 + 商城企稳 + 红利风格」三件事都定价进去了，剩下的只有「写字楼继续下滑」这一条未被定价；<br>
+      · 你已经在上涨途中减了一半，这是对的。剩下的部分，<strong>建议在 22.3–22.5 再减一半（总仓位 25%），24 元再减半，26 元清仓</strong>；若能接受「赚最后一个铜板」的风险，也可以直接清完，用约 4% 的预期回报去换别的机会；<br>
+      · <strong>不要在 20 元以下恐慌卖出，也不要在 24 元以上追加</strong>——这两条是这只票最容易犯的错。
+    </div>
+
+    <div class="note">概率为主观赋值，基于：2026Q3 经营数据、2024–2025 年估值区间、红利低波 ETF 持仓结构、10 年期国债 1.80%。情景价格 = 目标股息率反推（DPS ÷ 目标收益率），未考虑一次性特别分红对估值的二次影响。</div>
+  </div>
+</div>
+
+<!-- §10 -->
+<div class="sec">
+  <div class="sec-head">
+    <div class="sec-num">§10</div>
+    <div class="sec-title">跟踪清单与我可能错在哪</div>
+    <div class="sec-note">★ 反转信号优先</div>
+  </div>
+  <div class="sec-body">
+    <table>
+      <thead><tr><th style="width:22%">跟踪项</th><th style="width:20%">当前读数</th><th>触发条件与含义</th></tr></thead>
+      <tbody>
+        <tr><td class="fw6">2026 年报分红方案</td><td>2025 年 1.07 元（90%）</td><td>2027 年 4 月披露。<strong>≥1.15 元 → 上调基准至 24 元；宣布特别分红 → 重估至 26–27 元</strong>；≤1.05 元 → 下调熊市目标至 17 元</td></tr>
+        <tr><td class="fw6">写字楼出租率 / 租金</td><td>90.1% / 577 元</td><td><strong>出租率跌破 88% 或租金跌破 550 → 熊市概率升至 45%</strong>；出租率回升至 92% 以上且租金止跌 → 重新评估「企稳」</td></tr>
+        <tr><td class="fw6">商城租金单价</td><td>1,267 元（−3.1%）</td><td>若 2027H1 租金止跌（≥1,260）→ 商城从「零增长」升级为「温和修复」，可部分对冲写字楼</td></tr>
+        <tr><td class="fw6">利息收入结构</td><td>1–9 月 0.96 亿（+356%）</td><td>年报需确认是否含一次性计息。<strong>若为一次性，2027 年利润预测需下调 0.5~0.7 亿</strong></td></tr>
+        <tr><td class="fw6">其他应付款 / 押金</td><td>9.78 亿</td><td>年报明细若显示押金规模变化，需重算可支配净现金（当前按 9 亿估算）</td></tr>
+        <tr><td class="fw6">投资活动现金流 −2.30 亿</td><td>购建资产仅 0.30 亿</td><td>其余约 2 亿「其他投资类支出」去向不明；若为理财/定期存款，不影响现金安全性；若为对外投资，需评估回报</td></tr>
+        <tr><td class="fw6">红利低波 ETF 份额</td><td>合计 4.99%（占流通盘 26%）</td><td>季报前十大股东若出现减持 → 被动买盘逻辑削弱，估值中枢下移 1–2 元</td></tr>
+        <tr><td class="fw6">十年国债收益率</td><td>1.80%</td><td>上行至 2.3% 以上 → 股息利差压缩，目标价下修至 20 元以下</td></tr>
+      </tbody>
+    </table>
+
+    <div class="purple-box" style="background:var(--purple-bg);border:1px solid #c0a8e0;border-left:3px solid var(--purple);padding:10px 14px;font-size:11.5px;line-height:1.8">
+      <strong>我可能错在哪（反证清单）：</strong><br>
+      ① <strong>低估了资产重估的爆发力</strong>：55 亿账面投资性房地产对应 62 万㎡ CBD 物业，若未来做 REITs 或引入战投重估，NAV 25–32 元并非幻想——这是唯一能让股价突破 27 元的路径，但需要控股股东（持股 80.65%）的意愿，过去十年从未发生；<br>
+      ② <strong>低估了利率下行</strong>：若 10 年国债跌到 1.2%，同样的 1.12 元分红可以支撑 28 元股价，那时「贵」会变成「合理」；<br>
+      ③ <strong>高估了写字楼下行的斜率</strong>：北京 CBD 2027 年若因供给收缩出现租金拐点，2027–2028 年收入端可能超预期，利润会重新增长；<br>
+      ④ <strong>分红可能超预期</strong>：23 亿可支配现金 + 14 亿年自由现金流 + 零负债，公司完全有能力把派息率提到 100% 或发特别分红（2023 年有先例）。
+    </div>
+
+    <div class="note">本报告不构成投资建议。所有财务数据来自公司 2026 年第三季度报告（2026-10-31 披露）及 2025 年年度报告；估值数据为 2026-11-03 盘中价格与公开行情。分红预测为模型测算，实际以公司公告为准。</div>
+  </div>
+</div>
+
+</main>
+
+<div class="source">
+  <strong>数据来源：</strong>① 中国国贸 2026 年第三季度报告（2026-10-30 董事会通过，2026-10-31 披露，未经审计）；② 中国国贸 2025 年年度报告及 2025 年年度权益分派实施公告（每股 1.07 元）；③ 东方财富 F10 结构化财务数据（利润表/资产负债表/现金流量表，已与季报原文核对营收、归母净利、EPS、总资产、归母权益、出租率等关键项）；④ 腾讯证券行情（2026-11-03 11:09，22.38 元，市值 225.43 亿）；⑤ 中央国债登记结算公司 / 上证 10 年期国债指数（2026-11-02，到期收益率 1.52%–1.80% 区间）；⑥ 财信证券《中国国贸 2026 年半年报点评》（2026-09-03，18.80 元）、广发证券《业绩表现超预期，毛利率、费用率改善，写字楼相对承压》（2026-10-09，分业态 H1 收入拆分）。
+</div>
+
+<footer>
+  <div>中国国贸 600007 · 2026Q3 季报解析与清仓判断 · v1</div>
+  <div>2026-11-03 · 数据截止 2026Q3 季报 / 盘中 22.38 元</div>
+</footer>
+
+</body>
+</html>
