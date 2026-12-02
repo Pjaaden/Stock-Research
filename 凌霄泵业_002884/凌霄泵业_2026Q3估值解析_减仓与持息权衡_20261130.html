@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>凌霄泵业 (002884) · 2026Q3 估值解析：估值修复之后，减仓还是持息</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@300;400;600;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --bg: #faf8f5;
+    --surface: #ffffff;
+    --surface2: #f4f1ec;
+    --border: #e2ddd6;
+    --text: #1a1714;
+    --text2: #5a534a;
+    --text3: #8c8078;
+    --accent: #2d5a27;
+    --accent2: #4a8f40;
+    --accent-light: #e8f2e6;
+    --warn: #8b4513;
+    --warn-light: #fdf0e8;
+    --neutral: #3d4a6b;
+    --neutral-light: #edf0f7;
+    --gold: #c9a84c;
+    --gold-light: #fdf6e3;
+    --red: #c0392b;
+    --red-light: #fdecea;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Serif SC', serif;
+    font-size: 14px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  .report-header {
+    background: var(--surface);
+    border-bottom: 2px solid var(--border);
+    padding: 48px 60px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  .report-header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent) 0%, var(--accent2) 40%, var(--gold) 100%);
+  }
+  .header-meta {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--text3);
+    letter-spacing: 0.08em;
+    margin-bottom: 16px;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .header-meta span.hl { color: var(--accent); }
+  .company-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.1;
+    margin-bottom: 4px;
+  }
+  .company-sub {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: var(--text3);
+    margin-bottom: 20px;
+  }
+  .header-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+  }
+  .tag {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+  .tag-green { background: var(--accent-light); color: var(--accent); }
+  .tag-gold { background: var(--gold-light); color: #8a6d1a; }
+  .tag-blue { background: var(--neutral-light); color: var(--neutral); }
+  .tag-warn { background: var(--warn-light); color: var(--warn); }
+  .tag-red { background: var(--red-light); color: var(--red); }
+
+  .header-kpis {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  .kpi-cell { background: var(--surface); padding: 14px 16px; }
+  .kpi-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--text3);
+    letter-spacing: 0.06em;
+    margin-bottom: 4px;
+  }
+  .kpi-value {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.15;
+  }
+  .kpi-change {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    margin-top: 3px;
+  }
+  .up { color: var(--accent2); }
+  .down { color: var(--red); }
+  .flat { color: var(--text3); }
+
+  .content { max-width: 1100px; margin: 0 auto; padding: 40px; }
+  .section { margin-bottom: 48px; }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title .num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    background: var(--accent-light);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 24px;
+    margin-bottom: 16px;
+  }
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    margin-bottom: 4px;
+  }
+  .data-table th {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--text3);
+    padding: 8px 10px;
+    text-align: left;
+    border-bottom: 1.5px solid var(--border);
+    background: var(--surface2);
+  }
+  .data-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr:hover td { background: var(--surface2); }
+  .num-cell { font-family: 'IBM Plex Mono', monospace; text-align: right; white-space: nowrap; }
+
+  .chart-wrap { position: relative; height: 250px; margin-top: 8px; }
+
+  .callout {
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+    border-left: 3px solid;
+  }
+  .callout-green { background: var(--accent-light); border-color: var(--accent2); }
+  .callout-warn { background: var(--warn-light); border-color: var(--warn); }
+  .callout-gold { background: var(--gold-light); border-color: var(--gold); }
+  .callout-blue { background: var(--neutral-light); border-color: var(--neutral); }
+  .callout-red { background: var(--red-light); border-color: var(--red); }
+  .callout-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    margin-bottom: 6px;
+  }
+  .callout p { font-size: 13px; line-height: 1.65; color: var(--text2); }
+  .callout p + p { margin-top: 6px; }
+
+  .scenario-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .scenario-table th {
+    background: var(--surface2);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    color: var(--text3);
+    padding: 9px 12px;
+    text-align: left;
+    border: 1px solid var(--border);
+  }
+  .scenario-table td { padding: 9px 12px; border: 1px solid var(--border); vertical-align: top; }
+  .bear-row { background: #fef9f9; }
+  .base-row { background: #f9fcf9; }
+  .bull-row { background: #f6fbf5; }
+
+  .prob-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .val-method {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 18px;
+    margin-bottom: 12px;
+  }
+  .val-method-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--text3);
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+  }
+  .val-range {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 21px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .val-sub { font-size: 11.5px; color: var(--text3); margin-top: 4px; line-height: 1.5; }
+
+  .decision-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .decision-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 18px 16px;
+  }
+  .decision-card.primary { border-top-color: var(--accent2); background: #fbfdfa; }
+  .decision-card.secondary { border-top-color: var(--gold); }
+  .decision-card.danger { border-top-color: var(--red); }
+  .decision-card h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+  .decision-card .d-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--text3);
+    letter-spacing: 0.05em;
+    margin-bottom: 10px;
+  }
+  .decision-card ul { list-style: none; font-size: 12.5px; color: var(--text2); }
+  .decision-card li { padding: 4px 0 4px 14px; position: relative; line-height: 1.55; }
+  .decision-card li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--text3);
+  }
+
+  .risk-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .risk-item:last-child { border-bottom: none; }
+  .risk-level {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .risk-high { background: var(--red-light); color: var(--red); }
+  .risk-med { background: var(--warn-light); color: var(--warn); }
+  .risk-low { background: var(--accent-light); color: var(--accent); }
+  .risk-text { font-size: 12.5px; color: var(--text2); line-height: 1.6; }
+
+  .report-footer {
+    background: var(--surface2);
+    border-top: 1px solid var(--border);
+    padding: 26px 60px;
+    margin-top: 40px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--text3);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  @media print {
+    .section { break-inside: avoid; }
+    .card { break-inside: avoid; }
+  }
+
+  .divider { height: 1px; background: var(--border); margin: 22px 0; }
+
+  .summary-banner {
+    background: linear-gradient(135deg, #2d5a27 0%, #3d7a35 100%);
+    color: white;
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin-bottom: 28px;
+  }
+  .summary-banner h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    line-height: 1.45;
+  }
+  .summary-banner p { font-size: 13px; opacity: 0.9; line-height: 1.7; }
+  .summary-banner p + p { margin-top: 6px; }
+
+  .inline-mono {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    background: var(--surface2);
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+
+  .formula {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    background: var(--surface2);
+    border: 1px dashed var(--border);
+    border-radius: 6px;
+    padding: 10px 14px;
+    color: var(--text2);
+    margin-top: 10px;
+    line-height: 1.7;
+  }
+
+  .source-list { font-size: 11.5px; color: var(--text3); line-height: 1.9; }
+  .source-list a { color: var(--neutral); text-decoration: none; border-bottom: 1px dotted var(--border); }
+
+  @media (max-width: 860px) {
+    .report-header { padding: 32px 24px 28px; }
+    .content { padding: 24px; }
+    .grid-2, .grid-3, .decision-grid { grid-template-columns: 1fr; }
+    .header-kpis { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="report-header">
+  <div class="header-meta">
+    <span>研究报告 v3.0 · 季报估值解析</span>
+    <span style="color:var(--text3)">|</span>
+    报告日期：<span class="hl">2026-11-30</span>
+    <span style="color:var(--text3)">|</span>
+    财报基准：<span>2026年第三季度报告（2026-10-28披露）</span>
+    <span style="color:var(--text3)">|</span>
+    行情：<span>2026-11-30 盘中（腾讯/新浪接口）</span>
+  </div>
+  <div class="company-name">凌霄泵业</div>
+  <div class="company-sub">广东凌霄泵业股份有限公司 · 002884.SZ · 广东阳春 · 民用离心泵（塑料卫浴泵 / 不锈钢泵 / 通用泵）</div>
+  <div class="header-tags">
+    <span class="tag tag-green">塑料卫浴泵细分龙头</span>
+    <span class="tag tag-gold">连续5年每股派现1.00元</span>
+    <span class="tag tag-gold">股息率5.93%（税前）</span>
+    <span class="tag tag-blue">零有息负债</span>
+    <span class="tag tag-blue">净现金占市值24.8%</span>
+    <span class="tag tag-red">Q3毛利率30.90%（近年低位）</span>
+    <span class="tag tag-warn">出口占比约51% · 关税敞口</span>
+    <span class="tag tag-green">铜价见顶回落</span>
+  </div>
+  <div class="header-kpis">
+    <div class="kpi-cell">
+      <div class="kpi-label">股价 / 总市值</div>
+      <div class="kpi-value">¥16.85</div>
+      <div class="kpi-change flat">60.27亿元 · 11-30盘中</div>
+    </div>
+    <div class="kpi-cell">
+      <div class="kpi-label">PE(TTM) / PB</div>
+      <div class="kpi-value">14.66× / 2.55×</div>
+      <div class="kpi-change flat">TTM归母 4.11亿</div>
+    </div>
+    <div class="kpi-cell">
+      <div class="kpi-label">股息率（税前）</div>
+      <div class="kpi-value">5.93%</div>
+      <div class="kpi-change flat">DPS 1.00元 / 2027年5月除息</div>
+    </div>
+    <div class="kpi-cell">
+      <div class="kpi-label">Q3 营业收入</div>
+      <div class="kpi-value">4.48亿</div>
+      <div class="kpi-change up">+4.21% YoY</div>
+    </div>
+    <div class="kpi-cell">
+      <div class="kpi-label">Q3 归母净利</div>
+      <div class="kpi-value">0.95亿</div>
+      <div class="kpi-change down">-18.81% YoY</div>
+    </div>
+    <div class="kpi-cell">
+      <div class="kpi-label">Q3 毛利率</div>
+      <div class="kpi-value">30.90%</div>
+      <div class="kpi-change down">-4.96ppt YoY</div>
+    </div>
+    <div class="kpi-cell">
+      <div class="kpi-label">9M 经营现金流</div>
+      <div class="kpi-value">2.24亿</div>
+      <div class="kpi-change down">-25.2% YoY · Q3单季132%净利</div>
+    </div>
+    <div class="kpi-cell">
+      <div class="kpi-label">净现金 / 每股</div>
+      <div class="kpi-value">14.92亿</div>
+      <div class="kpi-change flat">¥4.17/股 · 负债率7.41%</div>
+    </div>
+  </div>
+</div>
+
+<div class="content">
+
+  <!-- SUMMARY -->
+  <div class="summary-banner">
+    <h3>结论：这轮修复把"便宜"修掉了，但没有把"合理"修掉——减仓的理由是仓位和机会成本，不是分红。</h3>
+    <p>2026Q3 收入 4.48 亿元（+4.21%），归母 0.95 亿元（-18.81%），单季毛利率 30.90%（同比 -4.96ppt）——9 月铜价创历史新高，高价原料库存压在 Q3 集中体现。11 月以来铜价两周回落约 16%，为 2027 年毛利率修复提供了真实（但滞后 1–2 个季度）的期权。</p>
+    <p>股价自 10 月 28 日 14.97 元修复至 16.85 元（+12.6%），对应 PE(TTM) 14.7×、股息率 5.93%、净现金占市值 24.8%。三法交叉的合理区间 16.0–18.2 元、中枢约 17.1 元：现价不再是"低估买点"，但仍处"公允价值"。12 个月概率加权总回报约 +12%（含息），熊市约 -14.5%。<strong>建议：核心红利仓持有，不追高；减仓挂在 18.0 元以上分批执行；"等分红"本身不构成持有理由（除息日股价等额下调）。</strong></p>
+  </div>
+
+  <!-- SECTION 0: 决策卡 -->
+  <div class="section">
+    <div class="section-title"><span class="num">00</span> 决策卡 · 三条路与各自的代价</div>
+    <div class="decision-grid">
+      <div class="decision-card primary">
+        <h4>路径 A：持有（推荐）</h4>
+        <div class="d-tag">CORE HOLD · 占比 100% 不动</div>
+        <ul>
+          <li>12 个月期望总回报 +12.1%（基准 +12.8%，牛市 +37%，熊市 -14.5%）</li>
+          <li>现金回报确定：5.93% 税前股息，2027 年 5 月中下旬到账</li>
+          <li>估值垫：净现金 14.92 亿 = 市值的 24.8%，剔除现金后 PE 仅 11.1×</li>
+          <li>代价：2026 年利润负增长已定，Q4 仍用高价铜库存</li>
+        </ul>
+      </div>
+      <div class="decision-card secondary">
+        <h4>路径 B：先减 1/3</h4>
+        <div class="d-tag">TRIM 33% · 卖点 17.8–18.2</div>
+        <ul>
+          <li>在 PE 15×（2027E）/ 股息率 5.5–5.6% 处减，属于"卖在合理上沿"</li>
+          <li>单票集中度下降，回撤容忍度提升；代价是每年约 4 个百分点的机会成本</li>
+          <li>若仓位已触及 20% 上限，这一步应无条件执行（风控优先于观点）</li>
+          <li>不建议在 16.8–17.0 现价直接减：正好是估值中枢，卖不出溢价</li>
+        </ul>
+      </div>
+      <div class="decision-card danger">
+        <h4>路径 C：清仓</h4>
+        <div class="d-tag">EXIT · 需触发条件</div>
+        <ul>
+          <li>仅在以下任一出现时执行：2027 年 4 月 DPS 下调至 1.00 元以下</li>
+          <li>Q4 / 年报综合毛利率跌破 31%，且铜价重回 10 万元/吨以上</li>
+          <li>美国关税再升级导致出口订单同比 -10% 以上</li>
+          <li>当前不满足任何一条，清仓等于用 5.9% 的确定现金换 1.5% 的活期</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout callout-gold" style="margin-top:14px">
+      <div class="callout-title">关键提醒：分红不是"额外收益"，不要为等分红而持有</div>
+      <p>除息日股价会等额下调（每股派 1.00 元，除息参考价随之下调 1.00 元），"持有到分红"在税前意义上与"分红前卖出"等价，差异只来自：①股息税（持股满 1 年免征，1 个月–1 年按 10%，1 个月内 20%）；②除息前后的市场波动。真正决定这笔投资成败的是<strong>股息率 + 盈利增长 + 估值变动</strong>三项之和，而不是"有没有等到那 1 元"。</p>
+    </div>
+  </div>
+
+  <!-- SECTION 1: 估值坐标 -->
+  <div class="section">
+    <div class="section-title"><span class="num">01</span> 估值坐标：从区间下沿回到中枢</div>
+
+    <div class="grid-3">
+      <div class="val-method">
+        <div class="val-method-title">当前定价</div>
+        <div class="val-range">¥16.85</div>
+        <div class="val-sub">60.27 亿市值 / 3.578 亿股<br>较 10-28 收盘 14.97 元 +12.6%</div>
+      </div>
+      <div class="val-method">
+        <div class="val-method-title">三法合理区间</div>
+        <div class="val-range" style="color:var(--accent)">16.0–18.2</div>
+        <div class="val-sub">中枢约 17.1 元<br>现价较中枢折价约 1.5%</div>
+      </div>
+      <div class="val-method">
+        <div class="val-method-title">剔除净现金后</div>
+        <div class="val-range" style="color:var(--gold)">11.1×</div>
+        <div class="val-sub">EV/2026E净利；EV/股息 7.9%<br>净现金 14.92 亿（每股 4.17 元）</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">估值坐标全景（行情 2026-11-30 盘中；财务截至 2026-09-30）</div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>维度</th>
+            <th class="num-cell">当前值</th>
+            <th>口径 / 说明</th>
+            <th>读数</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>PE（TTM）</td><td class="num-cell">14.66×</td><td>TTM 归母 4.11 亿元（2025FY + 2026 9M − 2025 9M）</td><td style="font-size:12px;color:var(--text3)">历史中枢附近，非极端低估</td></tr>
+          <tr><td>PE（2026E）</td><td class="num-cell">14.8×</td><td>2026E 归母 4.05–4.13 亿元，EPS 1.13–1.16 元</td><td style="font-size:12px;color:var(--text3)">利润负增长年，PE 被动抬升</td></tr>
+          <tr><td>PE（2027E）</td><td class="num-cell">13.6×</td><td>2027E 归母 4.45 亿元，EPS 1.24 元（基准）</td><td style="font-size:12px;color:var(--text3)">已计入部分毛利修复</td></tr>
+          <tr><td>PB</td><td class="num-cell">2.55×</td><td>BPS 6.61 元（2026-09-30 归母净资产 23.66 亿）</td><td style="font-size:12px;color:var(--text3)">ROE 约 17%，PB 与 ROE 匹配</td></tr>
+          <tr><td>股息率（税前）</td><td class="num-cell">5.93%</td><td>DPS 1.00 元，2027 年 5 月预计除息</td><td style="font-size:12px;color:var(--text3)">对 10 年国债利差约 4 个百分点</td></tr>
+          <tr><td>净现金 / 市值</td><td class="num-cell">24.8%</td><td>14.92 亿 ÷ 60.27 亿</td><td style="font-size:12px;color:var(--text3)">下行保护的主要来源</td></tr>
+          <tr><td>EV / 2026E 净利</td><td class="num-cell">11.1×</td><td>（市值 − 净现金）÷ 4.09 亿</td><td style="font-size:12px;color:var(--text3)">制造业中偏低</td></tr>
+          <tr><td>EV / 股息</td><td class="num-cell">7.9%</td><td>3.578 亿 ÷ 45.35 亿</td><td style="font-size:12px;color:var(--text3)">剔除现金后的真实股息回报</td></tr>
+          <tr><td>持仓成本参考</td><td class="num-cell down">-5.6%</td><td>工作台记录成本 17.841 元（300 股）</td><td style="font-size:12px;color:var(--text3)">仍浮亏，减仓即兑现亏损</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">这轮修复由什么驱动</div>
+        <div style="font-size:12.5px;color:var(--text2);line-height:1.85">
+          <p style="margin-bottom:8px"><strong>① 成本预期反转（主因）：</strong>沪铜主力 11 月 25 日收 87,950 元/吨，较 11 月 11 日累计 -15.9%，较 9 月 LME 高点（14,800 美元/吨上方）回落约 18%。市场先交易 2027 年毛利率修复。</p>
+          <p style="margin-bottom:8px"><strong>② 红利避险：</strong>弱市环境下，5.9% 的现金股息 + 零有息负债成为资金避风港，股价在 10 月底 14.9 元附近获得支撑。</p>
+          <p style="margin-bottom:8px"><strong>③ 三季报未"爆雷"：</strong>收入仍 +4.2%，Q3 单季经营现金流 1.25 亿元（132% 净利），应收环比下降 15.9%，缓解了 H1 "增收不增利 + 现金流弱"的担忧。</p>
+          <p><strong>没有参与修复的因素：</strong>液冷、机器人等题材。公司在 10 月 12 日互动平台明确"液冷用泵是众多细分领域之一，对公司影响有限"，不应按题材股给估值。</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">与可比公司对照（PE 口径差异极大）</div>
+        <table class="data-table">
+          <thead><tr><th>公司</th><th class="num-cell">PE</th><th class="num-cell">PB</th><th class="num-cell">股息率</th></tr></thead>
+          <tbody>
+            <tr><td><strong>凌霄泵业</strong></td><td class="num-cell">14.7×</td><td class="num-cell">2.55×</td><td class="num-cell up">5.93%</td></tr>
+            <tr><td>大元泵业</td><td class="num-cell">约 102×（动）</td><td class="num-cell">3.19×</td><td class="num-cell">0.83%</td></tr>
+            <tr><td>君禾股份</td><td class="num-cell">40.6×</td><td class="num-cell">1.38×</td><td class="num-cell">0.90%</td></tr>
+            <tr><td>中国国贸（同组合红利仓）</td><td class="num-cell">17.4×</td><td class="num-cell">2.22×</td><td class="num-cell">5.04%</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:11.5px;color:var(--text3);margin-top:10px">大元泵业的高 PE 来自液冷/数据中心泵的题材溢价，其盈利基数小、弹性大；凌霄的估值锚是"稳定分红 + 现金堡垒"，两者不可直接类比。凌霄相对君禾的溢价，来自更低的负债、更高的分红与更稳的盈利记录。</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">股价修复路径（2026-08 至 2026-11）</div>
+      <div class="chart-wrap" style="height:200px">
+        <canvas id="priceChart"></canvas>
+      </div>
+      <p style="font-size:11.5px;color:var(--text3);margin-top:8px">数据点：2026-08-26 收盘 15.84 元（上一版报告基准）→ 2026-10-28 收盘 14.97 元（三季报披露日）→ 2026-11-30 盘中 16.85 元。</p>
+    </div>
+  </div>
+
+  <!-- SECTION 2: 三季报三表 -->
+  <div class="section">
+    <div class="section-title"><span class="num">02</span> 2026Q3 三张表：收入仍有韧性，利润继续探底，现金流先修复</div>
+
+    <div class="card">
+      <div class="card-title">前三季度累计（9M）核心科目 · 2026 vs 2025</div>
+      <table class="data-table">
+        <thead>
+          <tr><th>科目（百万元）</th><th class="num-cell">2026 9M</th><th class="num-cell">2025 9M</th><th class="num-cell">同比</th><th>速读</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>营业收入</td><td class="num-cell">1,371.77</td><td class="num-cell">1,270.44</td><td class="num-cell up">+7.98%</td><td style="font-size:12px;color:var(--text3)">国内驱动，出口走平</td></tr>
+          <tr><td>营业成本</td><td class="num-cell">934.73</td><td class="num-cell">809.58</td><td class="num-cell down">+15.46%</td><td style="font-size:12px;color:var(--text3)">成本增速约为收入的两倍</td></tr>
+          <tr style="background:var(--accent-light)"><td><strong>综合毛利率</strong></td><td class="num-cell"><strong>31.86%</strong></td><td class="num-cell"><strong>36.27%</strong></td><td class="num-cell down"><strong>-4.41ppt</strong></td><td style="font-size:12px;color:var(--text3)">三类泵 + 内外销全线回落</td></tr>
+          <tr><td>期间费用合计</td><td class="num-cell">74.84</td><td class="num-cell">65.20</td><td class="num-cell">+14.8%</td><td style="font-size:12px;color:var(--text3)">研发 +6.1%、财务费用收敛</td></tr>
+          <tr><td>营业利润</td><td class="num-cell">355.47</td><td class="num-cell">406.68</td><td class="num-cell down">-12.59%</td><td style="font-size:12px;color:var(--text3)">—</td></tr>
+          <tr style="background:var(--accent-light)"><td><strong>归母净利润</strong></td><td class="num-cell"><strong>307.70</strong></td><td class="num-cell"><strong>351.38</strong></td><td class="num-cell down"><strong>-12.43%</strong></td><td style="font-size:12px;color:var(--text3)">净利率 22.43%（-5.23ppt）</td></tr>
+          <tr><td>扣非归母净利润</td><td class="num-cell">305.00</td><td class="num-cell">335.06</td><td class="num-cell down">-8.97%</td><td style="font-size:12px;color:var(--text3)">扣非降幅小于归母，理财/汇兑拖累为主</td></tr>
+          <tr><td>基本每股收益</td><td class="num-cell">0.86 元</td><td class="num-cell">0.98 元</td><td class="num-cell down">-12.2%</td><td style="font-size:12px;color:var(--text3)">股本未变</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-title">单季拆分：Q3 是"收入正增长 + 毛利率新低"的组合</div>
+      <table class="data-table">
+        <thead>
+          <tr><th>单季（百万元）</th><th class="num-cell">2025Q3</th><th class="num-cell">2026Q1</th><th class="num-cell">2026Q2</th><th class="num-cell">2026Q3</th><th class="num-cell">同比 / 环比</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>营业收入</td><td class="num-cell">430.04</td><td class="num-cell">432.13</td><td class="num-cell">491.47</td><td class="num-cell">448.16</td><td class="num-cell up">+4.21% / -8.81%</td></tr>
+          <tr><td>营业成本</td><td class="num-cell">275.84</td><td class="num-cell">292.46</td><td class="num-cell">332.57</td><td class="num-cell">309.70</td><td class="num-cell down">+12.3% / -6.9%</td></tr>
+          <tr style="background:var(--red-light)"><td><strong>毛利率</strong></td><td class="num-cell">35.86%</td><td class="num-cell">32.32%</td><td class="num-cell">32.33%</td><td class="num-cell"><strong>30.90%</strong></td><td class="num-cell down">-4.96ppt / -1.43ppt</td></tr>
+          <tr><td>期间费用率</td><td class="num-cell">5.90%</td><td class="num-cell">4.84%</td><td class="num-cell">5.39%</td><td class="num-cell">6.13%</td><td class="num-cell flat">+0.23ppt</td></tr>
+          <tr><td>归母净利润</td><td class="num-cell">117.16</td><td class="num-cell">97.89</td><td class="num-cell">114.69</td><td class="num-cell">95.12</td><td class="num-cell down">-18.81% / -17.06%</td></tr>
+          <tr><td>净利率</td><td class="num-cell">27.24%</td><td class="num-cell">22.65%</td><td class="num-cell">23.34%</td><td class="num-cell">21.23%</td><td class="num-cell down">-6.01ppt / -2.11ppt</td></tr>
+          <tr><td>经营现金流</td><td class="num-cell">160.90</td><td class="num-cell">-1.39</td><td class="num-cell">99.94</td><td class="num-cell">125.28</td><td class="num-cell down">-22.1% / +25.4%</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:11.5px;color:var(--text3);margin-top:8px">2026Q3 为单季口径（三季报累计 − 半年度累计逐项反解）；2025Q3 同为单季反解。期间费用 = 销售 + 管理 + 研发 + 财务。</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">单季收入与毛利率（Q3 毛利率 30.90%，为 2026 年内最低，较 2025 全年 -4.8ppt）</div>
+      <div class="chart-wrap">
+        <canvas id="quarterChart"></canvas>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">资产负债与现金流：三表"一弱两强"</div>
+      <table class="data-table">
+        <thead><tr><th>科目</th><th class="num-cell">2026-09-30</th><th class="num-cell">2026-06-30</th><th class="num-cell">2025-12-31</th><th>变化解读</th></tr></thead>
+        <tbody>
+          <tr><td>货币资金 + 交易性金融资产 + 一年内到期非流动资产 + 其他非流动资产（存单）</td><td class="num-cell">1,681.56</td><td class="num-cell">1,560.94</td><td class="num-cell">1,814.03</td><td style="font-size:12px;color:var(--text3)">类现金资产 16.82 亿，占总资产 65.8%</td></tr>
+          <tr><td>应收账款</td><td class="num-cell">164.77</td><td class="num-cell">195.99</td><td class="num-cell">155.81</td><td style="font-size:12px;color:var(--text3)">较 H1 下降 15.9%，回款改善</td></tr>
+          <tr><td>存货</td><td class="num-cell">339.62</td><td class="num-cell">330.89</td><td class="num-cell">283.18</td><td style="font-size:12px;color:var(--text3)">约 3.4 个月成本，高价铜库存待消化</td></tr>
+          <tr><td>负债合计</td><td class="num-cell">189.43</td><td class="num-cell">194.69</td><td class="num-cell">198.05</td><td style="font-size:12px;color:var(--text3)">全部为经营性负债，零有息负债</td></tr>
+          <tr style="background:var(--gold-light)"><td><strong>净现金（类现金 − 负债）</strong></td><td class="num-cell"><strong>1,492.13</strong></td><td class="num-cell">1,366.25</td><td class="num-cell">1,615.98</td><td style="font-size:12px;color:var(--text3)">每股 4.17 元</td></tr>
+          <tr><td>资产负债率</td><td class="num-cell">7.41%</td><td class="num-cell">7.90%</td><td class="num-cell">7.58%</td><td style="font-size:12px;color:var(--text3)">制造业中的极低杠杆</td></tr>
+          <tr><td>9M 经营现金流</td><td class="num-cell">223.83</td><td class="num-cell">98.55</td><td class="num-cell">—</td><td style="font-size:12px;color:var(--text3)">OCF/净利 72.8%（上年同期 85.1%）</td></tr>
+          <tr><td>9M 资本开支</td><td class="num-cell">17.72</td><td class="num-cell">10.31</td><td class="num-cell">—</td><td style="font-size:12px;color:var(--text3)">自由现金流 2.06 亿元</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:11.5px;color:var(--text3);margin-top:8px">单位：百万元。净现金为派生口径（类现金资产 − 负债合计），未按"受限资金"折价；2026H1 期末货币资金中定期存款 10.40 亿元处于受限状态，但可随时到期转为可用资金，故未扣减。</p>
+    </div>
+
+    <div class="callout callout-blue">
+      <div class="callout-title">三表诊断：利润表承压是"周期性"的，资产负债表和现金流是"结构性"的优势</div>
+      <p>收入端仍有 +8% 增长（国内 H1 +17.7%），说明份额没有丢；利润端的问题是毛利率（成本 + 价格）与财务费用（汇兑收益收敛）、理财收益回落。与此同时，Q3 单季经营现金流 1.25 亿元、达到净利的 132%，应收账款环比下降 1.7 亿元——H1 里最让人担心的"利润含金量"问题，在 Q3 出现了修复。资产负债表继续保持零有息负债、净现金 14.9 亿元，为分红提供了 4 年以上的缓冲。</p>
+    </div>
+  </div>
+
+  <!-- SECTION 3: 毛利率拆解 -->
+  <div class="section">
+    <div class="section-title"><span class="num">03</span> 毛利率拆解：铜价是主因，Q3 大概率是压力峰值</div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">毛利率下行的四层归因</div>
+        <table class="data-table">
+          <thead><tr><th>因素</th><th>方向</th><th>证据</th></tr></thead>
+          <tbody>
+            <tr><td>原材料（漆包线/铜、铝锭、硅钢片、不锈钢、塑料）</td><td class="num-cell down">主因</td><td style="font-size:12px;color:var(--text3)">铜价 9 月创历史新高（LME 3M 14,800 美元/吨上方），Q3 消耗高价库存</td></tr>
+            <tr><td>价格竞争 / 提价滞后</td><td class="num-cell down">次因</td><td style="font-size:12px;color:var(--text3)">公司 9 月 IR 承认"竞争加剧带来定价压力"，成本上涨未能同步传导</td></tr>
+            <tr><td>汇率（人民币升值）</td><td class="num-cell down">次因</td><td style="font-size:12px;color:var(--text3)">H1 财务费用 -485 万（上年 -1,196 万），汇兑收益收敛；出口毛利率折算下降</td></tr>
+            <tr><td>产品结构（塑料卫浴泵占比 48%）</td><td class="num-cell down">放大器</td><td style="font-size:12px;color:var(--text3)">H1 塑料卫浴泵毛利率 -5.26ppt，降幅最大</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:11.5px;color:var(--text3);margin-top:10px">注：分产品/分地区毛利率为 2026H1 披露值（三季报不披露分部），Q3 单季毛利率由累计数反解。</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">铜价：从历史新高到两周 -16%</div>
+        <div style="font-size:12.5px;color:var(--text2);line-height:1.85">
+          <p style="margin-bottom:8px"><strong>9 月：</strong>LME 三个月期铜升破 14,800 美元/吨，创历史新高；公司 Q3 用的是 6–8 月采购的高价料。</p>
+          <p style="margin-bottom:8px"><strong>11 月：</strong>沪铜主力 11 月 25 日收 87,950 元/吨，较 11 月 11 日累计 -15.9%；LME 铜自高点回落约 18%。触发因素是美国加息预期升温、AI 基建叙事降温、美元走强，而非供给宽松。</p>
+          <p style="margin-bottom:8px"><strong>供需：</strong>ICSG 预计 2026 年全球精炼铜过剩 10.4 万吨、2027 年扩大至 36.8 万吨——短期过剩与长期矿端偏紧并存。</p>
+          <p><strong>对凌霄的意义：</strong>公司存货约 3.4 个月成本，Q4 仍在消化高价料；成本红利的体现要等到 2027Q1–Q2。若铜价维持在 9 万元/吨下方，2027 年毛利率修复 2 个百分点左右是可实现的中性假设。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">原材料价格敏感性（情景估算，非公司披露）</div>
+      <table class="data-table">
+        <thead><tr><th>原材料综合价格变动</th><th class="num-cell">对营业成本影响</th><th class="num-cell">对毛利率影响</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>-10%</td><td class="num-cell">-0.69 亿</td><td class="num-cell up">+3.8ppt</td><td style="font-size:12px;color:var(--text3)">接近 2027 年"牛市"情景</td></tr>
+          <tr><td>-5%</td><td class="num-cell">-0.34 亿</td><td class="num-cell up">+1.9ppt</td><td style="font-size:12px;color:var(--text3)">对应基准情景的修复幅度</td></tr>
+          <tr><td>持平</td><td class="num-cell">0</td><td class="num-cell">0</td><td style="font-size:12px;color:var(--text3)">毛利率维持 31–32%</td></tr>
+          <tr><td>+5%</td><td class="num-cell">+0.34 亿</td><td class="num-cell down">-1.9ppt</td><td style="font-size:12px;color:var(--text3)">熊市情景：铜价重回 10 万元/吨上方</td></tr>
+        </tbody>
+      </table>
+      <div class="formula">
+        假设：直接材料占营业成本 70%（历史成本结构估算），原材料→成本的传导比例 80%，以 2026E 营业成本 12.5 亿元、营业收入 18.37 亿元为基数。<br>
+        Δ毛利率 ≈ 12.5 × 70% × 80% × Δ原材料价格% ÷ 18.37
+      </div>
+      <p style="font-size:11.5px;color:var(--text3);margin-top:8px">该表仅用于判断方向与量级，不构成精确预测。铜在直接材料中并非全部（漆包线、铝锭、不锈钢、硅钢片、塑料、铸铁件共同构成），因此"原材料综合价格 -5%"已隐含铜价下跌约 15% 的情形。</p>
+    </div>
+
+    <div class="callout callout-gold">
+      <div class="callout-title">关键判断：Q3 的 30.90% 大概率是本轮毛利率低点</div>
+      <p>理由有三：①铜价高点已过，2027 年成本端转为顺风；②公司连续两个季度收入正增长，规模效应没有恶化；③Q3 毛利率环比 -1.43ppt，而费用率仅 +0.74ppt，说明利润下滑几乎全部来自毛利，一旦成本回落，利润弹性会直接体现。风险在于：若铜价快速反弹至 10 万元/吨以上，或美国关税导致出口价格再降，低点可能延续到 2027H1。</p>
+    </div>
+  </div>
+
+  <!-- SECTION 4: 经营质量 -->
+  <div class="section">
+    <div class="section-title"><span class="num">04</span> 经营质量：现金流、营运资金与 ROE</div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">现金流：Q3 单季已修复至净利的 132%</div>
+        <table class="data-table">
+          <thead><tr><th>指标</th><th class="num-cell">2026 9M</th><th class="num-cell">2025 9M</th><th class="num-cell">变化</th></tr></thead>
+          <tbody>
+            <tr><td>销售商品收到现金（亿）</td><td class="num-cell">13.93</td><td class="num-cell">13.14</td><td class="num-cell up">+6.0%</td></tr>
+            <tr><td>收现比</td><td class="num-cell">101.5%</td><td class="num-cell">103.4%</td><td class="num-cell flat">-1.9ppt</td></tr>
+            <tr><td>购买商品支付现金（亿）</td><td class="num-cell">10.32</td><td class="num-cell">8.77</td><td class="num-cell down">+17.7%</td></tr>
+            <tr><td>经营现金流（亿）</td><td class="num-cell">2.24</td><td class="num-cell">2.99</td><td class="num-cell down">-25.2%</td></tr>
+            <tr><td>OCF / 净利</td><td class="num-cell">72.8%</td><td class="num-cell">85.1%</td><td class="num-cell down">-12.3ppt</td></tr>
+            <tr><td>自由现金流（OCF − Capex，亿）</td><td class="num-cell">2.06</td><td class="num-cell">2.84</td><td class="num-cell down">-27.5%</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:11.5px;color:var(--text3);margin-top:8px">9M OCF 仍低于净利，主要是存货增加 0.56 亿元（较 2025 年末）与 Q1 的季节性备货；但 Q3 单季 OCF 1.25 亿元已明显超过净利 0.95 亿元，方向正确。</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">营运资金与回报率</div>
+        <table class="data-table">
+          <thead><tr><th>指标</th><th class="num-cell">2026-09-30</th><th class="num-cell">2026-06-30</th><th>解读</th></tr></thead>
+          <tbody>
+            <tr><td>应收账款周转天数（年化）</td><td class="num-cell">约 32 天</td><td class="num-cell">约 35 天</td><td style="font-size:12px;color:var(--text3)">回款加快</td></tr>
+            <tr><td>存货周转天数（年化）</td><td class="num-cell">约 91 天</td><td class="num-cell">约 90 天</td><td style="font-size:12px;color:var(--text3)">高价料备货，去化偏慢</td></tr>
+            <tr><td>净营业周期</td><td class="num-cell">约 100 天</td><td class="num-cell">约 101 天</td><td style="font-size:12px;color:var(--text3)">占用持平</td></tr>
+            <tr><td>ROE（9M 年化，派生）</td><td class="num-cell">约 17.2%</td><td class="num-cell">—</td><td style="font-size:12px;color:var(--text3)">2025 全年 19.46%</td></tr>
+            <tr><td>ROIC（剔除净现金，估算）</td><td class="num-cell">约 33%</td><td class="num-cell">—</td><td style="font-size:12px;color:var(--text3)">经营资产回报仍优秀</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:11.5px;color:var(--text3);margin-top:8px">ROIC 估算 = 税后经营利润 ÷（净资产 − 净现金）。公司几乎不占用有息资本，真实经营回报远高于表观 ROE。</p>
+      </div>
+    </div>
+
+    <div class="callout callout-green">
+      <div class="callout-title">经营质量结论：利润"变差"，生意"没变坏"</div>
+      <p>毛利率下滑是成本周期与价格竞争的结果，不是客户流失或产品力下降：收入仍增长、收现比 101.5%、应收周转加快、零有息负债、净现金 14.9 亿元。真正需要盯的是"存货去化 + 毛利率企稳"这两个点，而不是单季利润的同比数字。</p>
+    </div>
+  </div>
+
+  <!-- SECTION 5: 专业市场 -->
+  <div class="section">
+    <div class="section-title"><span class="num">05</span> 专业市场与经营表现：一门"慢生意"的护城河与天花板</div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">产品结构（2026H1，收入占比 / 毛利率）</div>
+        <table class="data-table">
+          <thead><tr><th>品类</th><th class="num-cell">收入占比</th><th class="num-cell">毛利率</th><th class="num-cell">同比</th></tr></thead>
+          <tbody>
+            <tr><td>塑料卫浴泵（SPA / 泳池 / 按摩浴缸）</td><td class="num-cell">48.05%</td><td class="num-cell">31.94%</td><td class="num-cell down">-5.26ppt</td></tr>
+            <tr><td>不锈钢泵（供水 / 净水 / 商业）</td><td class="num-cell">34.00%</td><td class="num-cell">31.28%</td><td class="num-cell down">-3.98ppt</td></tr>
+            <tr><td>通用泵（铸铁，红海）</td><td class="num-cell">14.81%</td><td class="num-cell">24.65%</td><td class="num-cell down">-2.51ppt</td></tr>
+            <tr><td>其他</td><td class="num-cell">3.14%</td><td class="num-cell">—</td><td class="num-cell up">+14.0%</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:11.5px;color:var(--text3);margin-top:8px">塑料卫浴泵是利润与估值的核心：全球 SPA/泳池泵的主要供应商之一，客户为欧美品牌商与经销商，ODM/配套属性强，切换成本高（模具、认证、适配设计）。</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">地区结构（2026H1）</div>
+        <table class="data-table">
+          <thead><tr><th>地区</th><th class="num-cell">收入（亿）</th><th class="num-cell">占比</th><th class="num-cell">同比</th><th class="num-cell">毛利率</th></tr></thead>
+          <tbody>
+            <tr><td>国外销售</td><td class="num-cell">4.69</td><td class="num-cell">50.8%</td><td class="num-cell up">+3.3%</td><td class="num-cell">34.33%（-5.53ppt）</td></tr>
+            <tr><td>国内销售</td><td class="num-cell">4.54</td><td class="num-cell">49.2%</td><td class="num-cell up">+17.7%</td><td class="num-cell">30.26%（-2.27ppt）</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:11.5px;color:var(--text3);margin-top:8px">出口以美洲为主，另有欧洲、中东、东南亚；2024 年出口毛利率 39.13%，显著高于国内，是毛利率的"压舱石"，也是关税与汇率风险的来源。</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">生意模式：为什么它能在红海里保持 30%+ 毛利率</div>
+      <div class="grid-3" style="gap:14px">
+        <div style="font-size:12.5px;color:var(--text2);line-height:1.8">
+          <p style="font-weight:600;margin-bottom:6px">垂直一体化</p>
+          <p>电机自制（几十年工艺积累）+ 注塑/冲压/装配一体化，关键部件不外购，成本与交期可控。这是塑料卫浴泵毛利率长期高于同行的根本原因。</p>
+        </div>
+        <div style="font-size:12.5px;color:var(--text2);line-height:1.8">
+          <p style="font-weight:600;margin-bottom:6px">小批量、多订单</p>
+          <p>SKU 极多、单批极小，靠柔性排产与模具能力承接欧美品牌商的定制需求；客户替换供应商需要重新认证与开模，粘性强。</p>
+        </div>
+        <div style="font-size:12.5px;color:var(--text2);line-height:1.8">
+          <p style="font-weight:600;margin-bottom:6px">轻资产、高现金</p>
+          <p>800 万台/年产能场地已建成，Capex 仅约 0.18 亿元/9M；不需要持续大额资本开支，自由现金流几乎全部可用于分红。</p>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <table class="data-table">
+        <thead><tr><th>竞争格局</th><th>定位</th><th>对凌霄的含义</th></tr></thead>
+        <tbody>
+          <tr><td>Grundfos / Wilo / Xylem / Hayward</td><td>全球高端品牌，系统方案商</td><td style="font-size:12px;color:var(--text3)">凌霄以 ODM/配套切入，性价比与响应速度是优势</td></tr>
+          <tr><td>大元泵业（603757）</td><td>家用泵、循环泵，液冷概念</td><td style="font-size:12px;color:var(--text3)">PE 约 102×，题材溢价；与凌霄的卫浴泵主业重叠有限</td></tr>
+          <tr><td>君禾股份（603617）</td><td>花园泵、清洁类泵，出口美国</td><td style="font-size:12px;color:var(--text3)">同受关税影响，PE 40.6×，盈利波动更大</td></tr>
+          <tr><td>国内中小泵厂</td><td>低价通用泵</td><td style="font-size:12px;color:var(--text3)">压制通用泵毛利率（24.65%），但不冲击卫浴泵客户</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">增长从哪里来（以及不从哪里来）</div>
+        <div style="font-size:12.5px;color:var(--text2);line-height:1.85">
+          <p style="margin-bottom:8px"><strong>有：</strong>国内二次供水/净水（H1 +17.7%）、不锈钢泵在商业与工业场景的渗透、欧洲/中东/东南亚市场开拓、工业泵与永磁高效泵的新品类。</p>
+          <p style="margin-bottom:8px"><strong>有限：</strong>液冷用泵——公司 2026-10-12 明确"由经销客户采购再配套下游项目，是众多细分领域之一，对公司影响有限"。这是重要的预期管理：不要给凌霄液冷估值。</p>
+          <p><strong>天花板：</strong>全球 SPA/泳池泵是成熟市场，增速与欧美住房、家装、休闲消费高度相关；公司收入 2024 年 +21%（美国补库）、2025 年 +8.2%、2026E +6.7%，增速已回到中个位数。</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">关税：慢性成本，不是断供风险</div>
+        <div style="font-size:12.5px;color:var(--text2);line-height:1.85">
+          <p style="margin-bottom:8px">2019 年贸易摩擦时，公司与美国客户协商共担关税，客户数未减少；2025 年"对等关税"后公司称"影响有限"，同时开拓欧洲、中东、东南亚市场，H1 出口仍 +3.3%。</p>
+          <p style="margin-bottom:8px">这说明凌霄在客户供应链中的位置较稳（换供应商的成本高于分担关税）。但关税会持续压制出口毛利率与提价空间，是"慢性成本"。</p>
+          <p><strong>观察点：</strong>美国对华水泵（HS 8413）税率变化、客户订单节奏、公司是否在海外布局产能（目前未见规模化的海外制造基地）。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 6: 分红 -->
+  <div class="section">
+    <div class="section-title"><span class="num">06</span> 分红与"持息"：5.93% 的现金回报有多可靠</div>
+
+    <div class="card">
+      <div class="card-title">分红记录：连续五个年度每股 1.00 元，除息日稳定在 5 月中下旬</div>
+      <table class="data-table">
+        <thead><tr><th>年度</th><th>方案（每 10 股）</th><th class="num-cell">现金总额</th><th>除息日</th><th class="num-cell">当年 EPS</th><th class="num-cell">派息率</th></tr></thead>
+        <tbody>
+          <tr><td>2020</td><td>派 13 元 + 转增 4 股</td><td class="num-cell">3.30 亿</td><td>2021-05-26</td><td class="num-cell">—</td><td class="num-cell">—</td></tr>
+          <tr><td>2021</td><td>派 10 元</td><td class="num-cell">3.58 亿</td><td>2022-05-24</td><td class="num-cell">—</td><td class="num-cell">—</td></tr>
+          <tr><td>2022</td><td>派 10 元</td><td class="num-cell">3.58 亿</td><td>2023-05-17</td><td class="num-cell">—</td><td class="num-cell">—</td></tr>
+          <tr><td>2023</td><td>派 10 元</td><td class="num-cell">3.58 亿</td><td>2024-05-16</td><td class="num-cell">—</td><td class="num-cell">—</td></tr>
+          <tr><td>2024</td><td>派 10 元</td><td class="num-cell">3.58 亿</td><td>2025-05-19</td><td class="num-cell">1.24</td><td class="num-cell">80.9%</td></tr>
+          <tr><td>2025</td><td>派 10 元</td><td class="num-cell">3.58 亿</td><td>2026-05-18</td><td class="num-cell">1.27</td><td class="num-cell">78.6%</td></tr>
+          <tr style="background:var(--gold-light)"><td><strong>2026E</strong></td><td><strong>预计仍为 10 元（待 2027-04 预案）</strong></td><td class="num-cell">3.58 亿</td><td>预计 2027-05 中下旬</td><td class="num-cell">1.13–1.16</td><td class="num-cell down">86–88%</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:11.5px;color:var(--text3);margin-top:8px">2026 年半年报明确"不派发现金红利"，因此下一次分红为 2026 年度分红，按历史节奏在 2027 年 4 月年报披露预案、5 月中下旬除息，距今约 5.5 个月。</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">股息安全边际：能被现金流覆盖，但支付率在走高</div>
+        <table class="data-table">
+          <thead><tr><th>覆盖指标</th><th class="num-cell">2026E</th><th>判断</th></tr></thead>
+          <tbody>
+            <tr><td>经营现金流</td><td class="num-cell">约 4.0 亿</td><td style="font-size:12px;color:var(--text3)">9M 2.24 亿 + Q4 约 1.8 亿</td></tr>
+            <tr><td>资本开支</td><td class="num-cell">约 0.25 亿</td><td style="font-size:12px;color:var(--text3)">极轻资产</td></tr>
+            <tr><td>自由现金流</td><td class="num-cell">约 3.75 亿</td><td style="font-size:12px;color:var(--text3)">对分红 3.58 亿，覆盖 1.05×</td></tr>
+            <tr><td>净现金 / 年分红</td><td class="num-cell">4.2 年</td><td style="font-size:12px;color:var(--text3)">即使利润再降，也有充足缓冲</td></tr>
+            <tr><td>派息率</td><td class="num-cell down">86–88%</td><td style="font-size:12px;color:var(--text3)">高于 2025 年的 78.6%，是主要瑕疵</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:11.5px;color:var(--text3);margin-top:8px">结论：2026 年度维持 1.00 元的概率高（净现金 14.9 亿元、FCF 覆盖），但"利润下滑 + 派息率上升"的组合意味着 2027 年之后继续维持 1.00 元的难度在增加，除非毛利率如期修复。</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">股息率—价格对照（DPS 1.00 元，税前）</div>
+        <table class="data-table">
+          <thead><tr><th>股价</th><th class="num-cell">股息率</th><th>对应判断</th></tr></thead>
+          <tbody>
+            <tr><td>14.00</td><td class="num-cell up">7.14%</td><td style="font-size:12px;color:var(--text3)">低估区，加仓</td></tr>
+            <tr><td>15.00</td><td class="num-cell up">6.67%</td><td style="font-size:12px;color:var(--text3)">合理低估上沿</td></tr>
+            <tr><td>16.00</td><td class="num-cell">6.25%</td><td style="font-size:12px;color:var(--text3)">合理区间下部</td></tr>
+            <tr style="background:var(--gold-light)"><td><strong>16.85（现价）</strong></td><td class="num-cell"><strong>5.93%</strong></td><td style="font-size:12px;color:var(--text3)">合理区间中部</td></tr>
+            <tr><td>18.00</td><td class="num-cell">5.56%</td><td style="font-size:12px;color:var(--text3)">合理上沿，减 1/3</td></tr>
+            <tr><td>20.00</td><td class="num-cell down">5.00%</td><td style="font-size:12px;color:var(--text3)">偏高，减半</td></tr>
+            <tr><td>22.00</td><td class="num-cell down">4.55%</td><td style="font-size:12px;color:var(--text3)">明显高估，清仓</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">股息率随股价变化（一条曲线看清"贵不贵"）</div>
+      <div class="chart-wrap" style="height:220px">
+        <canvas id="yieldChart"></canvas>
+      </div>
+    </div>
+
+    <div class="callout callout-warn">
+      <div class="callout-title">"等分红"的三个隐性成本，必须在决策前算清</div>
+      <p><strong>① 除息不是收益：</strong>每股派 1.00 元，除息日参考价同步下调 1.00 元，账户总市值不变（税前）。<strong>② 股息税：</strong>持股满 1 年免征；1 个月至 1 年实际税负 10%（即每股到手 0.90 元）；1 个月内 20%。<strong>③ 机会成本：</strong>若为了等 1.00 元股息而放弃在 18 元以上减仓的机会，等于用 5.5 个月的等待换取 5.9% 的现金，而这期间若股价回落 1 元，等待就白费了。</p>
+      <p>正确的表述是：<strong>"我愿意以 16.85 元的价格，继续持有这家每年每股派 1 元、净现金占市值 25%、2027 年毛利率有望修复的公司。"</strong>——而不是"我要等到分红再卖"。</p>
+    </div>
+  </div>
+
+  <!-- SECTION 7: 估值 -->
+  <div class="section">
+    <div class="section-title"><span class="num">07</span> 三法估值与情景：合理区间 16.0–18.2 元</div>
+
+    <div class="card">
+      <div class="card-title">盈利预测（自下而上，单位：亿元）</div>
+      <table class="data-table">
+        <thead><tr><th>项目</th><th class="num-cell">2025A</th><th class="num-cell">2026E</th><th class="num-cell">2027E（基准）</th><th>关键假设</th></tr></thead>
+        <tbody>
+          <tr><td>营业收入</td><td class="num-cell">17.22</td><td class="num-cell">18.37</td><td class="num-cell">19.29</td><td style="font-size:12px;color:var(--text3)">2026 +6.7%（9M 已 +8.0%，Q4 +3%）；2027 +5%</td></tr>
+          <tr><td>综合毛利率</td><td class="num-cell">35.67%</td><td class="num-cell">31.7%</td><td class="num-cell">33.2%</td><td style="font-size:12px;color:var(--text3)">2027 修复 +1.5ppt，对应原材料综合 -4% 左右</td></tr>
+          <tr><td>期间费用率</td><td class="num-cell">5.5%</td><td class="num-cell">5.6%</td><td class="num-cell">5.9%</td><td style="font-size:12px;color:var(--text3)">研发维持 3% 左右，汇兑不再贡献正收益</td></tr>
+          <tr><td>归母净利润</td><td class="num-cell">4.55</td><td class="num-cell">4.05–4.13</td><td class="num-cell">4.45</td><td style="font-size:12px;color:var(--text3)">2026 处于管理层指引（-15%~+5%）区间内</td></tr>
+          <tr><td>EPS（元）</td><td class="num-cell">1.27</td><td class="num-cell">1.13–1.16</td><td class="num-cell">1.24</td><td style="font-size:12px;color:var(--text3)">股本 3.578 亿股不变</td></tr>
+          <tr><td>DPS（元）</td><td class="num-cell">1.00</td><td class="num-cell">1.00（预计）</td><td class="num-cell">1.00（假设）</td><td style="font-size:12px;color:var(--text3)">支付率 86–88%，净现金可覆盖</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-title">三法交叉验证</div>
+      <table class="scenario-table">
+        <thead><tr><th>方法</th><th>假设</th><th class="num-cell">每股价值</th><th>定位</th></tr></thead>
+        <tbody>
+          <tr><td><strong>① PE（2026E）</strong></td><td>EPS 1.14 × 13–15×</td><td class="num-cell">14.8–17.1</td><td style="font-size:12px;color:var(--text3)">利润负增长年的保守锚</td></tr>
+          <tr><td><strong>① PE（2027E）</strong></td><td>EPS 1.24 × 13–15×</td><td class="num-cell">16.1–18.6</td><td style="font-size:12px;color:var(--text3)">修复年的中性锚</td></tr>
+          <tr><td><strong>② DDM（零增长）</strong></td><td>DPS 1.00 ÷ r（5.5%–6.5%）</td><td class="num-cell">15.4–18.2</td><td style="font-size:12px;color:var(--text3)">分红资产的底部支撑</td></tr>
+          <tr><td><strong>③ 净现金 + 经营价值</strong></td><td>14.92 亿 + 2026E 净利 × 10–12×</td><td class="num-cell">15.6–17.9</td><td style="font-size:12px;color:var(--text3)">剔除现金后的经营资产定价</td></tr>
+          <tr style="background:var(--accent-light)"><td><strong>综合</strong></td><td>三法中位区间</td><td class="num-cell"><strong>16.0–18.2</strong></td><td style="font-size:12px;color:var(--text3)">中枢约 17.1 元，现价折价 1.5%</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:11.5px;color:var(--text3);margin-top:10px">说明：DDM 采用零增长（公司分红已连续 5 年持平，不宜假设永续增长）；若假设 g=2%，估值会升至 25 元，属于过度乐观，不纳入。净现金法中的经营价值倍数 10–12× 低于 A 股制造业平均，反映"无成长 + 强现金"的特征。</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">12 个月情景与概率加权（含息总回报）</div>
+      <table class="scenario-table">
+        <thead><tr><th>情景</th><th>核心假设</th><th class="num-cell">2027E 净利 / EPS</th><th class="num-cell">目标价</th><th class="num-cell">含息总回报</th><th class="num-cell">概率</th></tr></thead>
+        <tbody>
+          <tr class="bear-row">
+            <td><strong>熊市</strong></td>
+            <td style="font-size:12px">铜价反弹至 10 万元/吨上方；美国关税再升级、出口 -10%；价格战延续，毛利率维持 31% 以下</td>
+            <td class="num-cell">3.70 亿 / 1.03 元</td>
+            <td class="num-cell">13.5 元（13×）</td>
+            <td class="num-cell down">-14.5%</td>
+            <td class="num-cell"><span class="prob-badge" style="background:var(--red-light);color:var(--red)">25%</span></td>
+          </tr>
+          <tr class="base-row">
+            <td><strong>基准</strong></td>
+            <td style="font-size:12px">铜价中枢下移至 9 万元/吨附近；出口持平、国内 +5%；2027 毛利率修复至 33.2%</td>
+            <td class="num-cell">4.45 亿 / 1.24 元</td>
+            <td class="num-cell">18.0 元（14.5×）</td>
+            <td class="num-cell up">+12.8%</td>
+            <td class="num-cell"><span class="prob-badge" style="background:var(--accent-light);color:var(--accent)">50%</span></td>
+          </tr>
+          <tr class="bull-row">
+            <td><strong>牛市</strong></td>
+            <td style="font-size:12px">铜价继续下行 + 美国补库回归 + 关税缓和，毛利率修复至 34.5%，收入 +8%</td>
+            <td class="num-cell">4.95 亿 / 1.38 元</td>
+            <td class="num-cell">22.0 元（16×）</td>
+            <td class="num-cell up">+37.1%</td>
+            <td class="num-cell"><span class="prob-badge" style="background:var(--gold-light);color:#8a6d1a">25%</span></td>
+          </tr>
+          <tr style="background:var(--surface2)">
+            <td><strong>概率加权</strong></td>
+            <td style="font-size:12px">—</td>
+            <td class="num-cell">4.39 亿 / 1.23 元</td>
+            <td class="num-cell"><strong>17.9 元</strong></td>
+            <td class="num-cell up"><strong>+12.1%</strong></td>
+            <td class="num-cell">100%</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="font-size:11.5px;color:var(--text3);margin-top:10px">含息总回报 =（目标价 + 1.00 元股息）÷ 16.85 − 1。目标价对应 2027 年报前后的估值，持有期约 12 个月。注意：1.00 元股息在 2027 年 5 月发放，若在除息后卖出，总回报口径不变。</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">情景目标价与现价</div>
+      <div class="chart-wrap" style="height:230px">
+        <canvas id="scenarioChart"></canvas>
+      </div>
+    </div>
+
+    <div class="callout callout-blue">
+      <div class="callout-title">估值敏感度：EPS 与 PE 各动一格，价格动多少</div>
+      <p>2027E EPS 每变动 0.10 元，在 14× PE 下对应股价 1.4 元（约 8%）；PE 每变动 1×，对应 1.24 元（约 7%）。也就是说，当前价格已经把"毛利率修复到 33% 左右"计入了一部分——如果只修复到 32%，合理价约 17.3 元；如果修复到 34%，合理价约 18.6 元。真正决定上行空间的不是 PE 扩张，而是毛利率修复的幅度。</p>
+    </div>
+  </div>
+
+  <!-- SECTION 8: 决策 -->
+  <div class="section">
+    <div class="section-title"><span class="num">08</span> 减仓还是持有：把"摇摆"变成规则</div>
+
+    <div class="card">
+      <div class="card-title">三条路径的期望值对照（12 个月，含息）</div>
+      <table class="scenario-table">
+        <thead><tr><th>路径</th><th>操作</th><th class="num-cell">期望回报</th><th class="num-cell">熊市回报</th><th class="num-cell">牛市回报</th><th>适合谁</th></tr></thead>
+        <tbody>
+          <tr class="base-row"><td><strong>A 全持有</strong></td><td style="font-size:12px">不动，等 2027 年 5 月股息</td><td class="num-cell up">+12.1%</td><td class="num-cell down">-14.5%</td><td class="num-cell up">+37.1%</td><td style="font-size:12px">把它当"红利底仓"，能承受 15% 回撤</td></tr>
+          <tr><td><strong>B 减 1/3</strong></td><td style="font-size:12px">18.0–18.2 元卖出 1/3，其余持有</td><td class="num-cell">+8.6%</td><td class="num-cell down">-9.2%</td><td class="num-cell up">+25.2%</td><td style="font-size:12px">仓位触顶、想降低单票集中度</td></tr>
+          <tr><td><strong>C 全清</strong></td><td style="font-size:12px">现价或反弹卖出全部</td><td class="num-cell down">约 +1.5%</td><td class="num-cell flat">+1.5%</td><td class="num-cell down">+1.5%</td><td style="font-size:12px">有明确更高确定性的替代标的</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:11.5px;color:var(--text3);margin-top:10px">B 路径按"1/3 资金取得 1.5% 现金收益、2/3 承担 A 路径的收益"估算；未计交易费用与冲击成本。C 路径的机会成本 = 放弃了约 10.6 个百分点的期望超额收益。</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">我的建议（按优先级）</div>
+        <div style="font-size:13px;color:var(--text2);line-height:1.9">
+          <p style="margin-bottom:8px"><strong>1. 现价 16.8–17.0 不减仓。</strong>这是估值中枢，卖出等于放弃 5.9% 的现金回报与 2027 年修复期权，换取 1.5% 的活期收益。</p>
+          <p style="margin-bottom:8px"><strong>2. 若仓位触及上限（单票 20%），减到上限。</strong>这是风控，不是观点；先卖 1/3，剩余挂 18.0 元以上。</p>
+          <p style="margin-bottom:8px"><strong>3. 分批减仓价位：</strong>18.0–18.2 元减 1/3（PE 15×/股息率 5.5%）；21 元以上再减 1/3；24 元以上清仓（沿用原规则）。</p>
+          <p style="margin-bottom:8px"><strong>4. 不加仓。</strong>加仓区间在 15 元以下（股息率 6.7%+）；16.85 元只适合"持有"，不适合"买入"。</p>
+          <p><strong>5. 用条件单代替情绪：</strong>把 18.0 / 21 / 24 三档写进交易计划，触发即执行，不预测。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">按 300 股示例的具体执行（可按比例放大）</div>
+        <table class="data-table">
+          <thead><tr><th>批次</th><th class="num-cell">股数</th><th class="num-cell">触发价</th><th class="num-cell">金额</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td>底仓</td><td class="num-cell">100</td><td class="num-cell">—</td><td class="num-cell">1,685 元</td><td style="font-size:12px;color:var(--text3)">长期持有，吃息</td></tr>
+            <tr><td>第一批</td><td class="num-cell">100</td><td class="num-cell">≥18.0</td><td class="num-cell">1,800 元</td><td style="font-size:12px;color:var(--text3)">PE 15×/股息率 5.56%</td></tr>
+            <tr><td>第二批</td><td class="num-cell">100</td><td class="num-cell">≥21.0</td><td class="num-cell">2,100 元</td><td style="font-size:12px;color:var(--text3)">牛市目标上沿</td></tr>
+            <tr style="background:var(--gold-light)"><td>年股息</td><td class="num-cell">300</td><td class="num-cell">1.00 元/股</td><td class="num-cell">300 元</td><td style="font-size:12px;color:var(--text3)">持股满 1 年免税</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:11.5px;color:var(--text3);margin-top:8px">以工作台记录仓位 300 股、成本 17.841 元为例；若实际仓位更大，按相同比例执行。注意：单笔金额较小时，交易费用与滑点会侵蚀收益，不必为 0.2 元的价差频繁操作。</p>
+      </div>
+    </div>
+
+    <div class="callout callout-green">
+      <div class="callout-title">一句话版本</div>
+      <p><strong>这轮修复已经把"14.9 元的错误定价"修正掉了，16.85 元是"公平价"，不是"便宜价"。</strong>持有的理由是可预期的 5.9% 现金回报 + 2027 年毛利率修复期权 + 25% 市值的净现金垫；减仓的理由只应该是仓位纪律或发现了更好的机会。分红本身不构成理由——除息日股价会等额下调，你等到的不是"额外的 1 元"，而是"提前变现的 1 元"。</p>
+    </div>
+  </div>
+
+  <!-- SECTION 9: 监控 -->
+  <div class="section">
+    <div class="section-title"><span class="num">09</span> 监控清单：什么情况下改变判断</div>
+
+    <div class="card">
+      <table class="data-table">
+        <thead><tr><th>监控项</th><th>当前值</th><th>预警阈值</th><th>动作</th></tr></thead>
+        <tbody>
+          <tr><td>Q4 / 2026 年报综合毛利率</td><td class="num-cell">Q3 30.90%</td><td class="num-cell down">&lt; 31% 且铜价 &gt; 10 万元/吨</td><td style="font-size:12px;color:var(--text3)">下调 2027E 至熊市，减仓 1/3</td></tr>
+          <tr><td>2026 年度 DPS（2027-04 预案）</td><td class="num-cell">预计 1.00 元</td><td class="num-cell down">&lt; 1.00 元</td><td style="font-size:12px;color:var(--text3)">股息锚破坏，估值下修至 14–15 元</td></tr>
+          <tr><td>沪铜主力价格</td><td class="num-cell">87,950 元/吨</td><td class="num-cell down">&gt; 100,000 元/吨</td><td style="font-size:12px;color:var(--text3)">毛利修复延后，基准情景概率下调</td></tr>
+          <tr><td>美国关税 / 出口订单</td><td class="num-cell">出口占比约 51%</td><td class="num-cell down">出口同比 -10% 以上</td><td style="font-size:12px;color:var(--text3)">熊市概率升至 40%，目标价下修</td></tr>
+          <tr><td>经营现金流 / 净利（全年）</td><td class="num-cell">9M 72.8%</td><td class="num-cell down">&lt; 70%</td><td style="font-size:12px;color:var(--text3)">营运资金占用升级为质量预警</td></tr>
+          <tr><td>存货</td><td class="num-cell">3.40 亿元</td><td class="num-cell down">&gt; 4.2 亿元（约 125 天）</td><td style="font-size:12px;color:var(--text3)">需求走弱或高价料积压，检查减值</td></tr>
+          <tr><td>高管减持</td><td class="num-cell">财务总监 ≤0.07%（9/22–12/21）</td><td class="num-cell down">核心股东大额减持</td><td style="font-size:12px;color:var(--text3)">治理信号，重新评估</td></tr>
+          <tr><td>液冷 / 工业泵订单</td><td class="num-cell">影响有限（公司口径）</td><td class="num-cell up">单季相关收入占比 &gt; 10%</td><td style="font-size:12px;color:var(--text3)">可上调牛市目标，但不预设</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">风险清单（按影响排序）</div>
+        <div class="risk-item">
+          <span class="risk-level risk-high">高</span>
+          <div class="risk-text"><strong>毛利率修复不及预期：</strong>铜价若因供给扰动或美元走弱重新上行，2027 年毛利率可能停在 32%，对应合理价仅 17 元左右，上行空间被压缩到 1%。</div>
+        </div>
+        <div class="risk-item">
+          <span class="risk-level risk-high">高</span>
+          <div class="risk-text"><strong>美国需求与关税：</strong>出口占比约 51%，美国是最大单一市场。若美国住房/休闲消费转弱或关税再加码，出口可能从"持平"转为负增长。</div>
+        </div>
+        <div class="risk-item">
+          <span class="risk-level risk-med">中</span>
+          <div class="risk-text"><strong>分红支付率上升：</strong>2026E 派息率 86–88%，若 2027 年利润继续下滑，1.00 元 DPS 的可持续性会被质疑，股息锚松动会直接压制估值。</div>
+        </div>
+        <div class="risk-item">
+          <span class="risk-level risk-med">中</span>
+          <div class="risk-text"><strong>汇率：</strong>人民币升值会同时侵蚀出口收入折算与汇兑收益；H1 财务费用已从 -1,196 万收敛至 -485 万。</div>
+        </div>
+        <div class="risk-item">
+          <span class="risk-level risk-low">低</span>
+          <div class="risk-text"><strong>治理与流动性：</strong>王海波、施宗梅合计持股约 46.5%，财务总监小额减持（≤0.07%，2026-09-22 至 12-21）属个人资金需求，暂不构成实质性信号；日成交额约 3,700 万元，流动性对小仓位足够。</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">未来 6 个月的时间表</div>
+        <table class="data-table">
+          <thead><tr><th>时间</th><th>事件</th><th>关注点</th></tr></thead>
+          <tbody>
+            <tr><td>2026-12 至 2027-01</td><td>Q4 经营数据 / 业绩预告（如有）</td><td style="font-size:12px;color:var(--text3)">铜价回落能否传导至 Q4 毛利率</td></tr>
+            <tr><td>2027-04</td><td>2026 年年报 + 分红预案</td><td style="font-size:12px;color:var(--text3)">DPS 是否维持 1.00 元；Q4 毛利率</td></tr>
+            <tr><td>2027-05</td><td>年度股东大会、除息</td><td style="font-size:12px;color:var(--text3)">除息日参考价下调 1.00 元</td></tr>
+            <tr><td>2027-04 底</td><td>2027Q1 季报</td><td style="font-size:12px;color:var(--text3)">毛利率环比修复的第一个验证点</td></tr>
+            <tr><td>持续</td><td>美国关税 / 铜价 / 人民币汇率</td><td style="font-size:12px;color:var(--text3)">三大外生变量，任一恶化即重估</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- DATA LEGEND -->
+  <div class="callout callout-blue">
+    <div class="callout-title">数据说明与口径</div>
+    <p>财报数据：2026 年第三季度报告（2026-10-28 披露，未经审计）、2026 年半年度报告（2026-08-21 批准，未经审计）、2025 年年度报告（2026-04-10 披露，经审计）。单季数据由"累计 − 上期累计"反解，已在正文标注。行情数据：腾讯行情接口 <span class="inline-mono">qt.gtimg.cn/q=sz002884</span> 与新浪财经 2026-11-30 盘中快照（现价 16.85 元、总市值 60.27 亿元、PE(TTM) 14.66×、PB 2.55×）。铜价：上海期货交易所主力合约 2026-11-25 收盘 87,950 元/吨，LME 三个月期铜 9 月高点 14,800 美元/吨上方（媒体口径）。盈利预测、情景概率、敏感性表均为本报告自行测算，非公司指引、非券商一致预期。本报告用于个人投资研究归档，不构成投资建议。</p>
+  </div>
+
+  <div class="callout callout-blue">
+    <div class="callout-title">数据底稿与来源</div>
+    <p class="source-list">
+      季度 CSV（本项目结构化底稿）：<span class="inline-mono">凌霄泵业_002884/data/quarterly/</span>（利润表 / 资产负债表 / 现金流量表 / 分部收入，2026Q3 已归档）<br>
+      三季报数据：证券之星《图解凌霄泵业三季报》、格隆汇 2026-10-29 快讯、公司 2026 年第三季度报告<br>
+      分红记录：新浪财经分红配股页（002884）、同花顺 F10 分红融资<br>
+      铜价与供需：21 世纪经济报道《沪铜主力跌破九万关口》（2026-11-26）、钛媒体《铜价两周跌近 16%》（2026-11-25）、ICSG 供需预测<br>
+      关税与经营：证券时报《上市公司见招拆招 沉着应对关税冲击》（2025-04）、公司投资者关系活动记录表、2026-10-12 互动易回复<br>
+      行业与竞争：公司 2025 年年度报告"管理层讨论与分析"、国联民生证券 2025-04-15 点评
+    </p>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="report-footer">
+  <div>凌霄泵业 002884 · 2026Q3 估值解析：减仓与持息权衡 v3.0</div>
+  <div style="color:var(--accent)">研究日期：2026-11-30</div>
+  <div>Stock-Research / 凌霄泵业_002884</div>
+</div>
+
+<script>
+// 1) Price path
+new Chart(document.getElementById('priceChart').getContext('2d'), {
+  type: 'line',
+  data: {
+    labels: ['2026-08-26', '2026-10-28', '2026-11-30'],
+    datasets: [{
+      label: '收盘价（元）',
+      data: [15.84, 14.97, 16.85],
+      borderColor: '#2d5a27',
+      backgroundColor: 'rgba(74,143,64,0.12)',
+      fill: true,
+      tension: 0.25,
+      pointRadius: 4,
+      pointBackgroundColor: '#2d5a27'
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false },
+      tooltip: { callbacks: { label: c => '¥' + c.parsed.y.toFixed(2) } } },
+    scales: {
+      y: { min: 14, max: 17.5, grid: { color: '#e2ddd6' }, ticks: { callback: v => '¥' + v, font: { family: 'IBM Plex Mono', size: 10 } } },
+      x: { grid: { display: false }, ticks: { font: { size: 10 } } }
+    }
+  }
+});
+
+// 2) Quarterly revenue + gross margin
+new Chart(document.getElementById('quarterChart').getContext('2d'), {
+  data: {
+    labels: ['2025Q3', '2025Q4', '2026Q1', '2026Q2', '2026Q3'],
+    datasets: [
+      {
+        type: 'bar',
+        label: '营业收入（亿元）',
+        data: [4.30, 4.52, 4.32, 4.91, 4.48],
+        backgroundColor: '#c9c2b8',
+        borderRadius: 4,
+        yAxisID: 'y'
+      },
+      {
+        type: 'line',
+        label: '毛利率（%）',
+        data: [35.86, 33.95, 32.32, 32.33, 30.90],
+        borderColor: '#c0392b',
+        backgroundColor: '#c0392b',
+        tension: 0.2,
+        pointRadius: 4,
+        yAxisID: 'y1'
+      }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { position: 'top', labels: { font: { family: 'IBM Plex Mono', size: 10 }, boxWidth: 12 } },
+      tooltip: { callbacks: { label: c => c.dataset.label + ': ' + c.parsed.y.toFixed(2) + (c.dataset.type === 'line' ? '%' : '亿') } }
+    },
+    scales: {
+      y: { position: 'left', min: 0, max: 6, grid: { color: '#e2ddd6' }, ticks: { callback: v => v + '亿', font: { family: 'IBM Plex Mono', size: 10 } } },
+      y1: { position: 'right', min: 28, max: 38, grid: { display: false }, ticks: { callback: v => v + '%', font: { family: 'IBM Plex Mono', size: 10 } } },
+      x: { grid: { display: false }, ticks: { font: { size: 10 } } }
+    }
+  }
+});
+
+// 3) Dividend yield vs price
+new Chart(document.getElementById('yieldChart').getContext('2d'), {
+  type: 'line',
+  data: {
+    labels: ['13', '14', '15', '16', '16.85', '18', '20', '22'],
+    datasets: [{
+      label: '股息率（%）',
+      data: [7.69, 7.14, 6.67, 6.25, 5.93, 5.56, 5.00, 4.55],
+      borderColor: '#c9a84c',
+      backgroundColor: 'rgba(201,168,76,0.14)',
+      fill: true,
+      tension: 0.2,
+      pointRadius: 3.5,
+      pointBackgroundColor: '#c9a84c'
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { title: c => '股价 ¥' + c[0].label, label: c => '股息率 ' + c.parsed.y.toFixed(2) + '%' } }
+    },
+    scales: {
+      y: { min: 4, max: 8, grid: { color: '#e2ddd6' }, ticks: { callback: v => v + '%', font: { family: 'IBM Plex Mono', size: 10 } } },
+      x: { title: { display: true, text: '股价（元）', font: { size: 10, family: 'IBM Plex Mono' } }, grid: { display: false }, ticks: { font: { size: 10 } } }
+    }
+  }
+});
+
+// 4) Scenario targets
+new Chart(document.getElementById('scenarioChart').getContext('2d'), {
+  type: 'bar',
+  data: {
+    labels: ['熊市', '基准', '牛市', '概率加权', '现价', 'DDM零增长'],
+    datasets: [{
+      label: '价格（元）',
+      data: [13.5, 18.0, 22.0, 17.9, 16.85, 16.7],
+      backgroundColor: ['#f0b7b0', '#b9d8b4', '#d9e8d5', '#c9a84c', '#3d4a6b', '#e8dfc8'],
+      borderRadius: 5
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false },
+      tooltip: { callbacks: { label: c => '¥' + c.parsed.y.toFixed(2) } } },
+    scales: {
+      y: { min: 12, max: 24, grid: { color: '#e2ddd6' }, ticks: { callback: v => '¥' + v, font: { family: 'IBM Plex Mono', size: 10 } } },
+      x: { grid: { display: false }, ticks: { font: { size: 10 } } }
+    }
+  }
+});
+</script>
+</body>
+</html>
