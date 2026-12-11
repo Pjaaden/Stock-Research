@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>赛轮埃及出口 · 逐市场关税与原产地判定 · v26 · 2026-12-10</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f3ee;--bg2:#ffffff;--bg3:#ece9e2;--bg4:#e2dfd8;--bg5:#dad6cc;
+  --ink:#0c0a08;--line:#d0ccc3;--line2:#bab4a8;
+  --r:#c41a08;--rp:#fdf1f0;--rl:#e8c4be;
+  --a:#8c4800;--ap:#fdf7f0;--al:#e8d4b8;
+  --g:#1a6030;--gp:#f0faf4;--gl:#bcdbc6;
+  --b:#1a3870;--bp:#f0f4fb;--bl:#bdc8df;
+  --p:#521a80;--pp:#f5f0fc;--pl:#d4c0e0;
+  --mu:#706a60;--di:#a09890;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--ink);font-family:'Noto Sans SC',sans-serif;font-size:13px;line-height:1.7;}
+.hdr{background:linear-gradient(180deg,var(--bg2) 0%,var(--bg2) 92%,var(--bg3) 100%);border-bottom:2.5px solid var(--ink);padding:0 44px;}
+.hdr-meta{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:8.5px;color:var(--di);letter-spacing:1.5px;}
+.hdr-body{padding:18px 0 16px;}
+.eyebrow{font-family:'Syne',sans-serif;font-size:9.5px;font-weight:700;letter-spacing:3.5px;text-transform:uppercase;color:var(--mu);margin-bottom:8px;}
+h1{font-family:'Syne',sans-serif;font-size:27px;font-weight:800;line-height:1.08;letter-spacing:-.5px;}
+h1 em{color:var(--r);font-style:normal;}
+h1 .g{color:var(--g);font-style:normal;}
+.sub{font-size:12px;color:var(--mu);margin-top:10px;max-width:900px;line-height:1.78;}
+main{padding:0 44px 50px;}
+section{margin-top:30px;}
+.sec-hd{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--mu);padding-bottom:9px;border-bottom:2px solid var(--ink);margin-bottom:14px;display:flex;justify-content:space-between;align-items:baseline;}
+.sec-hd .num{font-family:'JetBrains Mono',monospace;color:var(--r);font-weight:700;margin-right:8px;}
+.sec-hd .meta{font-family:'JetBrains Mono',monospace;font-size:8.5px;color:var(--di);letter-spacing:1.2px;font-weight:400;text-transform:none;}
+.sec-sub-hd{font-family:'Noto Serif SC',serif;font-size:14.5px;font-weight:700;color:var(--ink);margin:18px 0 10px;padding-left:9px;border-left:3px solid var(--ink);}
+.box{border-left:3px solid;padding:14px 17px;margin:11px 0;font-size:12px;line-height:1.85;}
+.box strong{color:var(--ink);font-weight:700;}
+.box-g{border-color:var(--g);background:var(--gp);color:var(--mu);}
+.box-a{border-color:var(--a);background:var(--ap);color:var(--mu);}
+.box-r{border-color:var(--r);background:var(--rp);color:var(--mu);}
+.box-b{border-color:var(--b);background:var(--bp);color:var(--mu);}
+.box-p{border-color:var(--p);background:var(--pp);color:var(--mu);}
+table{width:100%;border-collapse:collapse;background:var(--bg2);font-size:11px;margin:10px 0;border:1px solid var(--line);}
+thead th{font-family:'JetBrains Mono',monospace;font-size:7.5px;letter-spacing:1.8px;text-transform:uppercase;color:var(--mu);padding:9px 10px;text-align:left;background:var(--bg3);border-bottom:2px solid var(--ink);font-weight:700;}
+tbody td{padding:9px 10px;border-bottom:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:10.5px;vertical-align:top;line-height:1.6;}
+tr.hg td{background:var(--gp);}tr.ha td{background:var(--ap);}tr.hr td{background:var(--rp);}tr.hb td{background:var(--bp);}tr.hp td{background:var(--pp);}
+tr.tot td{border-top:2px solid var(--ink);font-weight:700;background:var(--bg3);}
+tr:not(.tot):hover td{background:var(--bg3);}
+.c-r{color:var(--r);}.c-g{color:var(--g);}.c-a{color:var(--a);}.c-b{color:var(--b);}.c-p{color:var(--p);}.c-mu{color:var(--mu);}
+.fw7{font-weight:700;}.right{text-align:right;}.center{text-align:center;}
+.kpi-row-3{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin:14px 0;}
+.kpi{background:var(--bg2);border:1px solid var(--line);border-top:3px solid var(--ink);padding:13px 14px;}
+.kpi-l{font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:1.5px;color:var(--mu);text-transform:uppercase;margin-bottom:6px;font-weight:700;}
+.kpi-v{font-family:'JetBrains Mono',monospace;font-size:21px;font-weight:700;color:var(--ink);line-height:1.1;}
+.kpi-s{font-size:10px;color:var(--mu);margin-top:5px;line-height:1.55;}
+.kpi-g{border-top-color:var(--g);}.kpi-g .kpi-v{color:var(--g);}
+.kpi-r{border-top-color:var(--r);}.kpi-r .kpi-v{color:var(--r);}
+.kpi-a{border-top-color:var(--a);}.kpi-a .kpi-v{color:var(--a);}
+.pill{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:8px;padding:2px 6px;font-weight:700;letter-spacing:.4px;border-radius:2px;}
+.pill-g{background:var(--gp);color:var(--g);border:1px solid var(--gl);}
+.pill-r{background:var(--rp);color:var(--r);border:1px solid var(--rl);}
+.pill-a{background:var(--ap);color:var(--a);border:1px solid var(--al);}
+.pill-b{background:var(--bp);color:var(--b);border:1px solid var(--bl);}
+.pill-p{background:var(--pp);color:var(--p);border:1px solid var(--pl);}
+.callout{background:var(--bg3);border:1px solid var(--line2);padding:13px 18px;margin:11px 0;}
+.callout-l{font-family:'Syne',sans-serif;font-size:9.5px;letter-spacing:2.8px;text-transform:uppercase;color:var(--r);font-weight:700;margin-bottom:7px;}
+.callout-bd{font-size:11.5px;color:var(--mu);line-height:1.85;}
+.callout-bd strong{color:var(--ink);}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--ink);margin:12px 0;background:var(--bg2);}
+.flow-cell{padding:13px 14px;border-right:1px solid var(--line);}
+.flow-cell:last-child{border-right:none;}
+.flow-n{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--r);font-weight:700;letter-spacing:1.5px;margin-bottom:5px;}
+.flow-t{font-family:'Noto Serif SC',serif;font-size:12.5px;font-weight:700;margin-bottom:5px;}
+.flow-d{font-size:10px;color:var(--mu);line-height:1.55;}
+footer{margin-top:42px;padding:14px 44px;background:var(--bg3);border-top:2px solid var(--ink);display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:8.5px;color:var(--di);letter-spacing:1.2px;}
+ul.tight{list-style:none;padding-left:0;margin:6px 0;}
+ul.tight li{padding:4px 0 4px 16px;position:relative;font-size:11.5px;color:var(--mu);line-height:1.75;}
+ul.tight li::before{content:'\25B8';position:absolute;left:0;color:var(--ink);font-weight:700;}
+ul.tight li strong{color:var(--ink);}
+.note{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--di);margin-top:6px;line-height:1.7;}
+@media print{body{font-size:11px;}.hdr,footer{padding-left:20px;padding-right:20px;}main{padding:0 20px 30px;}}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-meta">
+    <span>SAILUN TIRE · EGYPT EXPORT · TARIFF &amp; ORIGIN MAP v26</span>
+    <span>DESTINATION × AGREEMENT × RATE × ORIGIN TEST</span>
+    <span>20261210 · LAYER 17</span>
+  </div>
+  <div class="hdr-body">
+    <div>
+      <div class="eyebrow">ONE PAGE ANSWER · TARIFF BY DESTINATION</div>
+      <h1>埃及的轮胎卖到哪，走哪个协定，<br>税率多少，<span class="g">原产地怎么算</span></h1>
+      <div class="sub">一句话记住：<strong>卖欧洲看「40%」，卖中东看「40%」，卖非洲看「35%」，卖美国别指望埃及。</strong>本页把每个目的地对应的协定、税率、原产地条件摊开，并回答最关键的问题——赛轮在埃及要做到多少本地化，才能吃到这些零关税。</div>
+    </div>
+  </div>
+</div>
+
+<main>
+
+<!-- §0 -->
+<section>
+  <div class="sec-hd"><span><span class="num">§0</span>先给结论·一张总表</span><span class="meta">MASTER MATRIX</span></div>
+
+  <table>
+    <thead><tr><th style="width:15%">目的地</th><th style="width:17%">适用协定</th><th class="right" style="width:11%">埃及原产税率</th><th class="right" style="width:11%">中国原产税率</th><th style="width:22%">原产地判定</th><th>赛轮要不要做</th></tr></thead>
+    <tbody>
+      <tr class="hg"><td><strong>欧盟 27 国</strong></td><td>埃及-欧盟伙伴国协议（2004 生效）</td><td class="right c-g fw7">0%</td><td class="right c-r">24%–52%</td><td>增值/税号规则 + 直运 + EUR-MED 原产地证</td><td><span class="pill pill-g">主战场</span></td></tr>
+      <tr class="hg"><td>英国</td><td>英-埃联系协定（2020 延续协定，镜像欧盟版）</td><td class="right c-g fw7">0%</td><td class="right c-r">双反适用</td><td>同欧盟口径（细则待核）</td><td><span class="pill pill-g">主战场</span></td></tr>
+      <tr class="ha"><td>中东 GAFTA 18 国</td><td>大阿拉伯自由贸易区</td><td class="right c-g fw7">0%</td><td class="right c-a">5%–15% 量级</td><td><strong>本地增值 ≥40%</strong> + 原产地证 + 直运 + 直接开票</td><td><span class="pill pill-g">主战场</span></td></tr>
+      <tr class="ha"><td>非洲 COMESA 21 国</td><td>东南非共同市场</td><td class="right c-g fw7">0%</td><td class="right c-a">不等</td><td><strong>增值 ≥35%</strong> 或 材料 c.i.f.≤60% 或 <strong>税号改变</strong></td><td><span class="pill pill-b">顺带拿</span></td></tr>
+      <tr class="hb"><td>非洲其他 AfCFTA 国</td><td>非洲大陆自贸区</td><td class="right c-a">逐步降零</td><td class="right c-a">不等</td><td>产品特定规则（92.43% 税目已覆盖，汽车类未定）</td><td><span class="pill pill-a">看物流</span></td></tr>
+      <tr><td>埃及本国</td><td>无（内销）</td><td class="right">—</td><td class="right">—</td><td>不涉及</td><td><span class="pill pill-b">消化产能</span></td></tr>
+      <tr class="hr"><td><strong>美国</strong></td><td>无优惠（MFN）</td><td class="right c-r">4%</td><td class="right c-r">87.99%+21.68–116.73%</td><td>不涉及优惠原产地</td><td><span class="pill pill-r">别指望</span> 走柬埔寨/墨西哥</td></tr>
+    </tbody>
+  </table>
+  <div class="note">税率口径：欧盟 MFN 4.5%（HS 4011.10）、美国 MFN 4%；"中国原产税率"指对华贸易救济措施（欧盟 2026-12-04 终裁合计最高约 52%；美国对柬/越双反不适用于中国本土，但中国本土另有 301/232）。GAFTA 国家对中国轮胎的 MFN 差异较大，5%–15% 为量级参考，需逐国核。</div>
+
+  <div class="box box-g">
+    <strong>三个判断，先记住</strong><br>
+    ① <strong>欧盟是唯一真正值钱的市场</strong>：埃及原产 0% vs 中国原产最高 52%，差 52 个百分点；GAFTA 中东差 5–15 个百分点；非洲差得更少。所以埃及基地的第一目标市场一定是欧洲。<br>
+    ② <strong>美国不在埃及的能力范围内</strong>：埃及对美无普惠优势（QIZ 主要覆盖纺织），赛轮的美国订单仍要靠柬埔寨与墨西哥。<strong>不要以为埃及能解决美国关税。</strong><br>
+    ③ <strong>"原产地"比"关税"更难</strong>：零关税是纸面权利，能不能拿到取决于原产地证书——也就是赛轮在埃及买了多少本地料、做了多少本地加工。
+  </div>
+</section>
+
+<!-- §1 -->
+<section>
+  <div class="sec-hd"><span><span class="num">§1</span>原产地到底看什么·轮胎这道题的特殊之处</span><span class="meta">HOW ORIGIN IS DETERMINED</span></div>
+
+  <p style="font-size:12px;color:var(--mu);margin-bottom:10px">所有自贸协定的原产地判定只有两类方法，轮胎同时适用，但其中的"税号改变"这一条<strong>几乎自动满足</strong>，所以真正的战场在"增值"。</p>
+
+  <div class="flow">
+    <div class="flow-cell">
+      <div class="flow-n">方法 A</div>
+      <div class="flow-t">区域价值含量（VA / RVC）</div>
+      <div class="flow-d">本地新增价值 ÷ 出厂价 ≥ 门槛。<br>GAFTA 40%、埃及-欧盟 40%、COMESA 35%。<br><strong>这是真正的约束。</strong></div>
+    </div>
+    <div class="flow-cell">
+      <div class="flow-n">方法 B</div>
+      <div class="flow-t">税号改变（CTC / CTH）</div>
+      <div class="flow-d">投入原料的 HS 前四位 ≠ 成品 4011。<br>轮胎原料是 4001/4002/2803/7312/3812，<strong>天然全部满足</strong>。</div>
+    </div>
+    <div class="flow-cell">
+      <div class="flow-n">方法 C</div>
+      <div class="flow-t">累积（Cumulation）</div>
+      <div class="flow-d">把伙伴国的原料/加工视为"本国"。<br>埃及-欧盟允许<strong>对角累积</strong>（土耳其/摩洛哥/突尼斯等泛欧-地中海圈）。</div>
+    </div>
+    <div class="flow-cell">
+      <div class="flow-n">方法 D</div>
+      <div class="flow-t">程序条件</div>
+      <div class="flow-d">原产地证（EUR-MED / GAFTA CO / COMESA CO）+ <strong>直运</strong> + <strong>直接开票</strong>。<br>少一张证，零关税就没了。</div>
+    </div>
+  </div>
+
+  <div class="box box-r">
+    <strong>关键：轮胎的"税号改变"是免费的，所以别在这一点上花力气。</strong>天然橡胶（4001）、合成橡胶（4002）、炭黑（2803）、钢丝帘线（7312）、橡胶助剂（3812）——这些原料的 HS 前四位没有一个是 4011。<strong>只要在埃及完成从原料到成品的制造，税号改变必然成立。</strong>因此"能不能拿原产地"这个问题的实质，收缩为一个数字：<strong>非原产材料占出厂价的比例，能否压到 60% 以下（欧盟/GAFTA）或 65% 以下（COMESA）。</strong>
+  </div>
+
+  <div class="sec-sub-hd">1.1 轮胎的成本结构，决定了这道题的难度</div>
+
+  <table>
+    <thead><tr><th style="width:26%">成本项</th><th class="right" style="width:14%">占出厂价比重</th><th class="right" style="width:14%">是否计入"非原产材料"</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr class="hr"><td>原材料合计</td><td class="right fw7">≈72%–75%</td><td class="right c-r">是（若进口）</td><td>含天胶 30–35%、合成胶 ~20%、炭黑 8–10%、钢丝帘线 ~10%、助剂等</td></tr>
+      <tr><td>　天然橡胶</td><td class="right">30%–35%</td><td class="right c-r">是</td><td>埃及不产天胶，必然进口（泰国/越南/科特迪瓦）</td></tr>
+      <tr><td>　合成橡胶</td><td class="right">≈20%</td><td class="right c-r">是</td><td>埃及有石化基础，部分可本地化</td></tr>
+      <tr class="hg"><td>　炭黑</td><td class="right">8%–10%</td><td class="right c-g">可本地化</td><td><strong>埃及有大型炭黑产能（Alexandria Carbon Black），是最现实的本地化突破口</strong></td></tr>
+      <tr class="hg"><td>　钢丝帘线</td><td class="right">≈10%</td><td class="right c-g">可本地化</td><td>埃及有钢帘线产能，需核实规格与价格</td></tr>
+      <tr class="hg"><td>人工 + 能源 + 折旧 + 制造费用</td><td class="right">≈25%–28%</td><td class="right c-g">否（本地增值）</td><td>这部分自动计入"原产"</td></tr>
+      <tr class="tot"><td>结论</td><td class="right">—</td><td class="right">—</td><td>若原料全进口：非原产 ≈72%–75% ＞ 60% → <strong>不达标</strong></td></tr>
+    </tbody>
+  </table>
+
+  <div class="kpi-row-3">
+    <div class="kpi kpi-r"><div class="kpi-l">原料全进口情形</div><div class="kpi-v">28%<span style="font-size:12px">本地增值</span></div><div class="kpi-s">距 40% 门槛差 12pp → 拿不到欧盟/GAFTA 零关税</div></div>
+    <div class="kpi kpi-a"><div class="kpi-l">需本地采购的原料</div><div class="kpi-v">≈12–15<span style="font-size:12px">pp</span></div><div class="kpi-s">按出厂价计，把非原产材料压到 60% 以下</div></div>
+    <div class="kpi kpi-g"><div class="kpi-l">对应实物</div><div class="kpi-v">炭黑+钢帘线</div><div class="kpi-s">两者合计约 18%–20%，本地化即可过线</div></div>
+  </div>
+
+  <div class="box box-g">
+    <strong>这道算术题解开了，就明白赛轮为什么选埃及、为什么要把炭黑和钢帘线放进园区。</strong>只要炭黑（8%–10%）与钢丝帘线（约 10%）能本地采购，非原产材料就从 72%–75% 降到 52%–57%，<strong>本地增值升到 43%–48%，稳稳过 40% 门槛</strong>，同时覆盖欧盟与 GAFTA。<strong>这也解释了为什么埃及基地不是"中国散件 + 组装"，而必须是带配套的完整制造。</strong>
+  </div>
+</section>
+
+<!-- §2 -->
+<section>
+  <div class="sec-hd"><span><span class="num">§2</span>逐市场细则·每个目的地要做的具体动作</span><span class="meta">DESTINATION PLAYBOOK</span></div>
+
+  <table>
+    <thead><tr><th style="width:14%">目的地</th><th style="width:20%">需要的证书</th><th style="width:26%">原产地硬条件</th><th>落地注意</th></tr></thead>
+    <tbody>
+      <tr class="hg"><td><strong>欧盟</strong></td><td>EUR-MED 原产地证（或发票原产地声明）</td><td>产品特定规则（按协定附件 II 对 HS 4011 的具体条目）＋ 直运 ＋ 可对角累积（土耳其/摩洛哥/突尼斯等）</td><td>另需 <strong>欧盟轮胎标签法规（湿地抓地/滚阻/噪音）与 REACH</strong>；双反税只针对中国原产，埃及原产不在范围</td></tr>
+      <tr class="hg"><td>英国</td><td>英-埃协定对应原产地证</td><td>沿用欧盟版规则</td><td>英国脱欧后须单独报关，不能套用 EUR-MED 直接进英</td></tr>
+      <tr class="ha"><td>GAFTA</td><td>GAFTA 原产地证（阿拉伯商会体系）</td><td><strong>本地增值 ≥40%</strong>、直运、直接开票</td><td>另需各国产品认证：<strong>SASO（沙特）、GSO、ESMA（阿联酋）</strong>——关税为零不等于准入为零</td></tr>
+      <tr class="ha"><td>COMESA</td><td>COMESA 原产地证</td><td>≥35% 增值 <strong>或</strong> 材料 c.i.f.≤60% <strong>或</strong> 税号改变（三条任选）</td><td>最松的一条路；但注意 COMESA 与 AfCFTA 有重叠，择优适用</td></tr>
+      <tr class="hb"><td>AfCFTA</td><td>AfCFTA 原产地证（埃及是签发量最多国家之一）</td><td>产品特定规则；<strong>汽车类原产地规则尚未谈定，轮胎归属待确认</strong></td><td>25/54 国才完成关税减让表国内落地；非关税壁垒（口岸、物流、外汇）比关税更卡</td></tr>
+      <tr class="hr"><td>美国</td><td>—</td><td>无优惠安排</td><td>MFN 4%＋可能叠加贸易救济；<strong>赛轮美国订单走柬埔寨/墨西哥</strong></td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <div class="callout-l">为什么"欧盟优先于非洲"</div>
+    <div class="callout-bd">同样享受零关税，三个市场的<strong>单位价值与履约难度</strong>完全不同：<strong>欧盟</strong>单价高、支付可靠、物流成熟，但门槛最严（40% + 标签法规 + 认证）；<strong>中东 GAFTA</strong>单价中等、门槛 40%、认证可办；<strong>非洲 AfCFTA</strong>关税为零但<strong>口岸效率、内陆运输、外汇管制</strong>三座山，实际到账利润常被侵蚀。<strong>所以埃及 4,200 万条产能的合理分配是：欧洲为主、中东次之、非洲补位、埃及本地消化余量。</strong></div>
+  </div>
+</section>
+
+<!-- §3 -->
+<section>
+  <div class="sec-hd"><span><span class="num">§3</span>我手上没有什么·需要可行性研究补的七项</span><span class="meta">WHAT I DON'T HAVE</span></div>
+
+  <div class="box box-r">
+    <strong>先明确边界：我没有赛轮埃及项目的可行性研究报告，也没有其采购与生产策略的内部数据。</strong>本报告所有"应该怎么做"都是基于公开披露（公告、媒体报道、行业成本结构）<strong>反推</strong>的，不是公司实际方案。上面"炭黑+钢帘线本地化"是一条<strong>逻辑上成立的路径</strong>，不等于赛轮已经这么规划。
+  </div>
+
+  <div class="sec-sub-hd">3.1 拿到可行性研究后，我要看这七项</div>
+
+  <table>
+    <thead><tr><th style="width:6%">#</th><th style="width:28%">要查的项</th><th style="width:30%">为什么关键</th><th>对应结论</th></tr></thead>
+    <tbody>
+      <tr class="hg"><td>1</td><td><strong>原料采购结构表</strong>（天胶/合成胶/炭黑/钢帘线/助剂，逐品种：本地 vs 进口、金额占比）</td><td>直接决定"非原产材料占比"，是 40% 门槛的唯一入口</td><td>能否拿欧盟/GAFTA 零关税</td></tr>
+      <tr class="hg"><td>2</td><td><strong>是否规划本地配套</strong>（自建或协议采购炭黑、钢帘线、橡胶加工）</td><td>炭黑 8–10% + 钢帘线 10% 是过线的关键两块</td><td>过线路径是否闭合</td></tr>
+      <tr class="hg"><td>3</td><td><strong>产品结构与目标市场分配</strong>（半钢/全钢/OTR 占比；欧洲/中东/非洲/本地销量分配）</td><td>决定这套零关税能变现多少</td><td>埃及基地的收入天花板</td></tr>
+      <tr class="ha"><td>4</td><td><strong>达产后成本结构</strong>（原料/人工/能源/折旧各自占比）</td><td>验证"本地增值 40%"是否真的算得出来</td><td>原产地算术是否成立</td></tr>
+      <tr class="ha"><td>5</td><td><strong>是否已取得埃及原产地预裁定 / 海关事先归类意见</strong></td><td>这是"纸面权利"变"实际权利"的唯一凭据</td><td>风险是否已锁定</td></tr>
+      <tr class="hb"><td>6</td><td><strong>设备与固定资产的进口安排</strong></td><td>设备<strong>不计入</strong>非原产材料（只算原材料投入），但影响投资额与折旧</td><td>澄清一个常见误解</td></tr>
+      <tr class="hb"><td>7</td><td><strong>是否规划"对角累积"采购</strong>（从土耳其/摩洛哥/欧盟买料计入原产）</td><td>若本地料不足，累积是过 40% 的第二条路</td><td>备选方案是否存在</td></tr>
+    </tbody>
+  </table>
+
+  <div class="box box-a">
+    <strong>最容易搞混的一点，先澄清</strong>：<strong>固定资产（设备、厂房）不计入"非原产材料"</strong>。原产地计算里的"材料"只指<strong>构成产品实体的原材料与零部件</strong>。所以 10 亿美元投资额里买进口设备的部分，<strong>不会拖累原产地判定</strong>——它只影响折旧与投资回报。真正决定原产地的是那 72%–75% 的原料成本从哪里来。
+  </div>
+</section>
+
+<!-- §4 -->
+<section>
+  <div class="sec-hd"><span><span class="num">§4</span>不确定项·哪些要打问号</span><span class="meta">CONFIDENCE LOG</span></div>
+
+  <table>
+    <thead><tr><th style="width:34%">问题</th><th style="width:12%">置信度</th><th>说明与核实路径</th></tr></thead>
+    <tbody>
+      <tr class="hg"><td>埃及→欧盟工业品零关税</td><td><span class="pill pill-g">高</span></td><td>埃及-欧盟伙伴国协议，EUR-Lex CELEX 22004A0930(03)；工业品自贸区、无配额</td></tr>
+      <tr class="hg"><td>欧盟对华双反合计最高约 52%</td><td><span class="pill pill-g">高</span></td><td>EU 实施条例 2026/2650，2026-12-04 终裁、12-05 生效</td></tr>
+      <tr class="hg"><td>GAFTA 本地增值 ≥40% + 直运 + 直接开票</td><td><span class="pill pill-g">高</span></td><td>IEA 政策摘要；具体清单以阿盟经社理事会文本为准</td></tr>
+      <tr class="hg"><td>COMESA 35% / 60% / CTC 三条任选</td><td><span class="pill pill-g">高</span></td><td>COMESA《原产地规则议定书》2021 修订版原文</td></tr>
+      <tr class="ha"><td><strong>HS 4011 在埃及-欧盟协定附件 II 的具体 PSR</strong></td><td><span class="pill pill-a">中</span></td><td><strong>最需要补的一条</strong>。泛欧-地中海体系对第 40 章常见为"章内材料价值上限"或 CTH，须逐条核对附件 II 原文，不能凭经验套用</td></tr>
+      <tr class="ha"><td>英国延续协定是否完全镜像欧盟规则</td><td><span class="pill pill-a">中</span></td><td>已确认存在英-埃联系协定（2020 延续协定文本），细则需核对附件</td></tr>
+      <tr class="ha"><td>AfCFTA 轮胎是否被划入未谈定的"汽车"类</td><td><span class="pill pill-a">中</span></td><td>影响非洲享惠确定性；查 AfCFTA 秘书处原产地附件与埃及贸工部公告</td></tr>
+      <tr class="hr"><td>埃及本地炭黑/钢帘线的实际可得性与价格</td><td><span class="pill pill-r">低</span></td><td>决定"炭黑+钢帘线本地化"这条路径是否真能走通；需供应链尽调</td></tr>
+      <tr class="hr"><td>赛轮实际的采购与生产策略</td><td><span class="pill pill-r">无</span></td><td><strong>无公开数据，需可行性研究</strong></td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <div class="callout-l">一句话回答你的问题</div>
+    <div class="callout-bd">
+      <strong>问：埃及对各国家/地区的赛轮轮胎出口适用哪个规则、多少税率？</strong><br>
+      答：<strong>欧洲（欧盟+英国）走埃及-欧盟协定 0%；中东走 GAFTA 0%；非洲走 COMESA 0%（AfCFTA 逐步降零）；美国无优惠，只有 MFN 4%，不划算。</strong>相对中国原产，欧洲省下最多（最高 52 个百分点），中东省 5–15 个百分点，非洲省得更少。<br><br>
+      <strong>问：取决于怎样的"原产国"原料或加工判断？</strong><br>
+      答：<strong>轮胎的"税号改变"自动成立（原料 4001/4002/2803/7312 → 成品 4011），所以真正的判定标准是"本地增值"——非原产材料必须压到出厂价的 60% 以下（欧盟/GAFTA）或 65% 以下（COMESA）。</strong>按轮胎 72%–75% 的原料成本占比，<strong>原料全进口只能做到 25%–28% 本地增值，不达标；必须本地采购约 12–15 个百分点的原料，最现实的是炭黑（8%–10%）与钢丝帘线（约 10%）。</strong><br><br>
+      <strong>问：赛轮的采购与生产策略你有吗？</strong><br>
+      答：<strong>没有。</strong>我只能从公开信息反推。如果你能提供埃及可行性研究，请重点给我 §3 里的七项，特别是原料采购结构表和是否规划本地炭黑/钢帘线配套——这两项一确定，原产地能不能过、能卖多少欧洲，就都能算出来了。
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <span>SAILUN TIRE · EGYPT EXPORT MAP · v26</span>
+  <span>DATA · EUR-Lex 22004A0930(03) · COMESA RoO Protocol 2021 · GAFTA / IEA · AfCFTA Secretariat · EU 2026/2650</span>
+  <span>2026-12-10 · NOT TAX/LEGAL ADVICE</span>
+</footer>
+
+</body>
+</html>

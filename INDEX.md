@@ -47,7 +47,7 @@
 | 公司 | 代码 | 状态 | 信号 | research_folder | HTML 数 |
 |---|---|---|---|---|---|
 | 中国国贸 | 600007.SH | active | sell | `中国国贸_600007` | 7 |
-| 赛轮集团 | 601058.SH | active | hold | `赛轮集团_601058` | 39 |
+| 赛轮集团 | 601058.SH | active | hold | `赛轮集团_601058` | 40 |
 | 华润万象生活 | 01209.HK | active | hold | `华润万象生活_01209HK` | 4 |
 | 绿城服务 | 2869.HK | active | watch | `绿城服务_2869HK` | 1 |
 | 霸王茶姬 | CHA | active | watch | `霸王茶姬_NASDAQ_CHA` | 2 |
